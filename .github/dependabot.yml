@@ -1,0 +1,12 @@
+# Checks once a month for updates to the tools used to build the Android app
+# and to the GitHub Actions steps, and opens a pull request when one is out.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
