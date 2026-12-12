@@ -1,0 +1,1619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Purrchet</title>
+<meta name="description" content="Purrchet, a cute yarn calculator for crochet and knitting, shown as a step-by-step slideshow. Choose crochet or knitting, describe or pick a project, choose yarn and hook, split it into shapes with a stitch per part, then see metres, grams and skeins. Has a what-can-I-make-with-my-yarn finder. Off-white and baby pink with hand-drawn doodles of yarn balls, hooks, needles, paws and captioned cartoon cats.">
+<meta name="theme-color" content="#FFDDE9">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Purrchet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/fredoka-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/fredoka-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/nunito-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/nunito-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/nunito-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/nunito-latin-800-normal.woff2') format('woff2')}
+@font-face{font-family:'Patrick Hand';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/patrick-hand-latin-400-normal.woff2') format('woff2')}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0}
+img{max-width:100%}
+
+/* Layout: one slide at a time inside a centred stage. Header with step dots, slides slide in left or right, pink gradient page with drawn yarn and cats. */
+:root{
+  color-scheme:light;
+  --bg:#FFFAF6; --bg2:#FFF1F5; --bg3:#FFDDE9;
+  --surface:#FFFEFC; --surface2:#FFF4F8; --ink:#5A3A4D; --muted:#8C6577; --line:#F6D5E0;
+  --accent:#F7B2C9; --accent-ink:#4B2A3E; --accent-strong:#C23E71; --soft:#FFE8F0; --lilac:#EFE7FA;
+  --good:#2A855F; --warn:#9F5A08; --bad:#BE3347;
+  --d1:#D9548A; --d2:#8460CC; --d3:#23907F; --d4:#D9792A; --d5:#3F83D4; --d6:#8F7E12;
+  --shadow:0 10px 26px rgba(240,150,185,.22);
+  --font-display:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+  --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+  --font-hand:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.doodles{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:380px 380px;opacity:.38;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cdefs%3E%3Cfilter id='w' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='2' seed='3' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='3'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='%23EDA3BD' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' filter='url%28%23w%29'%3E%3Ccircle cx='52' cy='52' r='24'/%3E%3Cpath d='M30 44C46 56 62 56 78 44M28 58C46 70 66 68 80 58M44 30C38 46 40 62 50 76M62 30C58 46 60 62 68 74'/%3E%3Cpath d='M72 72C86 82 80 94 66 92C58 91 54 94 46 93'/%3E%3Crect x='160' y='30' width='60' height='13' rx='6.500' transform='rotate%2828 190 36%29'/%3E%3Cpath d='M205 45L248 78Q258 85 252 94Q247 99 241 94' /%3E%3Cpath d='M312 70C292 54 288 38 300 32C308 28 314 34 316 40C320 32 330 30 336 36C346 46 332 62 312 70z'/%3E%3Cpath d='M86 150L92 124L108 138ZM140 150L134 124L118 138Z'/%3E%3Cellipse cx='113' cy='168' rx='36' ry='30'/%3E%3Ccircle cx='102' cy='164' r='2.600' fill='%23EDA3BD'/%3E%3Ccircle cx='124' cy='164' r='2.600' fill='%23EDA3BD'/%3E%3Cpath d='M109 173h8l-4 4zM113 177q-4 6-9 3M113 177q4 6 9 3'/%3E%3Cpath d='M82 170h-14M84 177l-13 4M144 170h14M142 177l13 4'/%3E%3Cpath d='M236 140L300 214M300 140L236 214'/%3E%3Ccircle cx='236' cy='138' r='6'/%3E%3Ccircle cx='300' cy='138' r='6'/%3E%3Cpath d='M190 118l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Cellipse cx='330' cy='282' rx='15' ry='12'/%3E%3Cellipse cx='306' cy='256' rx='5.500' ry='7.500'/%3E%3Cellipse cx='324' cy='248' rx='5.500' ry='7.500'/%3E%3Cellipse cx='342' cy='252' rx='5.500' ry='7.500'/%3E%3Cellipse cx='356' cy='266' rx='5.500' ry='7.500'/%3E%3Cpath d='M24 318C54 288 70 346 100 316C130 286 146 344 176 314'/%3E%3Cpath d='M176 314C190 308 196 322 186 328'/%3E%3Ccircle cx='236' cy='326' r='20'/%3E%3Cpath d='M218 320C230 330 246 330 254 320M222 334C234 340 246 338 252 332M226 310C222 322 226 334 234 344'/%3E%3Cpath d='M140 250C130 242 126 232 132 228C137 225 141 229 142 232C145 227 151 226 154 231C158 238 150 246 140 250z'/%3E%3Cpath d='M30 232l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3Ccircle cx='280' cy='318' r='2.500' fill='%23EDA3BD'/%3E%3Ccircle cx='350' cy='150' r='2.500' fill='%23EDA3BD'/%3E%3Ccircle cx='20' cy='160' r='2.500' fill='%23EDA3BD'/%3E%3C/g%3E%3C/svg%3E")}
+html{
+  min-height:100%;
+  background-color:var(--bg);
+  background-image:radial-gradient(700px 420px at 90% 0%,var(--bg3),transparent 70%),linear-gradient(175deg,var(--bg) 0%,var(--bg2) 48%,var(--bg3) 100%);
+  background-repeat:no-repeat;background-attachment:fixed;background-size:100% 100%;
+}
+body{
+  background-color:transparent;
+  color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 56px; min-height:100%; position:relative; overflow-x:hidden;
+}
+.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.15;font-weight:600}
+h3{font-size:1.15rem}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent-strong);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+
+/* decor */
+.decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.decor svg{position:absolute;opacity:.95;animation:float 7s ease-in-out infinite;filter:url(#wobble);will-change:translate}
+.decor .d-a{left:-26px;top:42%;width:96px;height:96px;color:#F9B8CF}
+.decor .d-b{right:-34px;top:56%;width:130px;height:130px;color:#C9A7EE;--n1:#F28DB2;--n2:#8A63D2;animation-delay:-2s;transform:rotate(14deg)}
+.decor .d-c{left:3%;bottom:-18px;width:80px;height:80px;color:#9ED8C6;animation-delay:-4s}
+.decor .d-d{right:6%;top:96px;width:68px;height:68px;color:#F5B88A;animation-delay:-1s}
+@media (max-width:900px){.decor .d-a,.decor .d-b,.decor .d-d{display:none}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+/* header */
+.top{padding-top:max(14px,env(safe-area-inset-top,0px))}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.brand svg{flex:none;width:46px;height:46px;color:#F28DB2;transition:rotate .5s;filter:url(#wobble)}
+.brand:hover svg{rotate:-25deg}
+.brand h1{font-size:1.7rem;letter-spacing:-.01em}
+.brand p{color:var(--muted);font-size:.82rem}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700;color:var(--muted);transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 2px #EE92B2}
+.steps{margin-top:16px}
+.steps ol{list-style:none;margin:0;padding:2px;display:flex;justify-content:center;align-items:center;gap:4px;overflow-x:auto}
+.steps li{display:flex;align-items:center;gap:4px;flex:none}
+.steps li+li::before{content:"";width:clamp(10px,4vw,42px);height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.steps li.done::before,.steps li.now::before{background:var(--accent-strong)}
+.steps button{display:flex;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;padding:3px 6px 3px 3px;border-radius:999px;font-weight:700;color:var(--muted)}
+.steps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);font-family:var(--font-display);font-size:.9rem;transition:all .25s}
+.steps li.done .n{border-color:var(--accent-strong);color:var(--accent-strong);background:var(--soft)}
+.steps li.now .n{background:var(--accent);border-color:var(--accent-strong);color:var(--accent-ink);scale:1.12}
+.steps li.now button{color:var(--ink)}
+.steps .lab{display:none;font-size:.9rem}
+.steps li.now .lab{display:inline}
+@media (min-width:760px){.steps .lab{display:inline}}
+
+/* slides */
+.stage{padding-top:22px}
+.slide{display:flex;flex-direction:column;gap:18px}
+.slide.in-fwd{animation:inFwd .55s cubic-bezier(.2,.8,.2,1) both}
+.slide.in-back{animation:inBack .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes inFwd{from{opacity:0;transform:translateX(56px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes inBack{from{opacity:0;transform:translateX(-56px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.slide.in-fwd .pop,.slide.in-back .pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*90ms + 120ms)}
+.slide-title{font-size:clamp(1.8rem,5vw,2.8rem);letter-spacing:-.01em}
+.kicker{font-family:var(--font-hand);font-size:1.25rem;color:var(--accent-strong)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:56ch}
+.slidenav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.card{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.card > header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sub{color:var(--muted);font-size:.9rem}
+.fine{font-size:.82rem;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field > label,.lbl{font-size:.74rem;font-weight:800;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+input,select{width:100%;min-width:0;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:9px 12px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+select{padding-right:6px}
+input:focus-visible,select:focus-visible{outline:none;border-color:var(--accent-strong);box-shadow:0 0 0 4px var(--soft)}
+.btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.btn:hover{border-color:var(--accent-strong);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--accent);border-color:#EE92B2;color:var(--accent-ink);box-shadow:0 6px 16px rgba(238,146,178,.38)}
+.btn.big{padding:12px 26px;font-size:1.05rem}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.linkbtn{border:0;background:transparent;color:var(--accent-strong);font-weight:800;cursor:pointer;padding:6px 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+.askrow{display:flex;flex-wrap:wrap;gap:8px}
+.askrow input{flex:1 1 220px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.status{min-height:1.5em;font-size:.92rem;color:var(--muted);display:flex;gap:8px;align-items:center;margin-top:6px}
+.spin{width:22px;height:22px;color:#F28DB2;animation:spin 1s linear infinite;flex:none}
+@keyframes spin{to{rotate:360deg}}
+.note{background:var(--soft);border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:.92rem;margin-bottom:12px}
+.note button{border:0;background:transparent;color:var(--accent-strong);font-weight:800;cursor:pointer}
+
+/* craft slide */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:28px;align-items:center}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero-text{display:flex;flex-direction:column;gap:14px}
+.craft-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+@media (max-width:520px){.craft-cards{grid-template-columns:minmax(0,1fr)}}
+.craft-card{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--surface);border:3px solid var(--line);border-radius:28px;padding:14px 18px 18px;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,background .2s}
+.craft-card:hover{transform:translateY(-5px) rotate(-.6deg);border-color:var(--accent-strong)}
+.craft-card[aria-pressed="true"]{border-color:var(--accent-strong);background:var(--soft)}
+.craft-card .art{width:100%;height:112px;margin-bottom:6px}
+.craft-card:hover .art{animation:wig .6s}
+.cc-title{font-family:var(--font-display);font-size:1.5rem;font-weight:600}
+.cc-sub{color:var(--muted);font-size:.9rem}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.meme{margin:0 auto;background:#FFFFFF;color:#4B2A3E;border:2px solid #F2CCDA;border-radius:22px;padding:14px 14px 12px;box-shadow:var(--shadow);rotate:-2deg;cursor:pointer;width:min(330px,100%);transition:rotate .25s,scale .25s;position:relative}
+.meme::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;translate:-50% 0;background:#FFD3E2;opacity:.9;border-radius:4px;rotate:3deg}
+.meme:hover{rotate:1.5deg;scale:1.03}
+.meme .meme-art svg{display:block;width:100%;height:auto}
+.meme figcaption{font-family:var(--font-hand);font-size:1.4rem;line-height:1.15;text-align:center;margin-top:6px;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.meme small{display:block;text-align:center;color:#85586F;font-size:.74rem;margin-top:4px}
+.meme.wiggle{animation:wig .55s}
+@keyframes wig{0%,100%{transform:none}20%{transform:rotate(-5deg) scale(1.03)}50%{transform:rotate(4deg) scale(1.03)}75%{transform:rotate(-2deg)}}
+
+/* yarn preview */
+#yarnPrev{display:flex;flex-direction:column;gap:6px}
+#yarnPrev svg{width:100%;max-width:300px;height:auto}
+.pv-title{font-family:var(--font-display);font-size:1.2rem;font-weight:600}
+.heart{position:fixed;z-index:50;pointer-events:none;translate:-8px -8px;animation:heartup .9s ease-out forwards}
+@keyframes heartup{from{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.2)}}
+
+/* parts table */
+.rows-head{display:none}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:start;
+  background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:12px 44px 12px 18px;
+  box-shadow:inset 7px 0 0 var(--gc,var(--line));animation:rowin .4s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rowin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.row .c-name,.row .c-dims{grid-column:1/-1}
+.cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dim{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dim span{font-size:.68rem;color:var(--muted);text-align:center}
+.hint{font-size:.72rem;color:var(--muted)}
+.hint.warn{color:var(--warn)}
+output.m{font-family:var(--font-display);font-weight:600;font-size:1.2rem;padding-top:6px;font-variant-numeric:tabular-nums}
+.del{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:2px solid transparent;background:transparent;color:var(--muted);cursor:pointer;font-size:1.2rem;line-height:1;transition:all .15s}
+.del:hover{color:var(--bad);border-color:var(--line);rotate:90deg}
+.addrow{margin-top:12px}
+@media (min-width:1280px){
+  .rows-head,.row{grid-template-columns:minmax(100px,1fr) 112px 186px 56px minmax(176px,1.5fr) 124px 112px 142px 76px;gap:8px;padding-right:44px}
+  .rows-head{display:grid;padding:0 44px 6px 18px}
+  .rows-head span{font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+  .row .c-name,.row .c-dims{grid-column:auto}
+  .row .lbl{display:none}
+}
+@media (max-width:1279.98px){.row .c-m{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px}}
+
+/* results */
+.results{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.results > *{min-width:0}
+.tot{display:flex;flex-direction:column;gap:14px}
+@media (max-width:899.98px){.results{grid-template-columns:minmax(0,1fr)}.results .tot{order:-1}}
+.viz{width:100%;overflow:hidden;border:2px dashed var(--line);border-radius:18px;background:var(--surface2)}
+.viz svg{display:block}
+.vt{fill:var(--ink);font:700 11px var(--font-body)}
+.vs{fill:var(--muted);font:600 10px var(--font-body)}
+.gl{stroke:var(--line);stroke-width:1;fill:none}
+.piece{fill:var(--c);fill-opacity:.28;stroke:var(--c);stroke-width:1.8}
+@supports (fill:color-mix(in srgb,red,blue)){.piece{fill:color-mix(in srgb,var(--c) 26%,var(--surface));fill-opacity:1}}
+.piece.ghost{opacity:.5}
+.seam{stroke:var(--c);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.arc{stroke:var(--c);stroke-opacity:.6;stroke-width:1;fill:none}
+.badge{fill:var(--c)}
+.badget{fill:#fff;font:800 9px var(--font-body)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.86rem;color:var(--muted)}
+.legend i,.sw{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--gc,var(--accent));margin-right:6px;vertical-align:-1px}
+.gcard{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:14px 18px;box-shadow:var(--shadow),inset 8px 0 0 var(--gc)}
+.gcard h3{display:flex;align-items:center;margin-bottom:6px}
+.big{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.big strong{font-family:var(--font-display);font-size:2.5rem;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.alt{color:var(--muted);font-size:.92rem}
+.skein{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0;font-size:.92rem}
+.skein input{width:80px;padding:5px 8px}
+.parts{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.parts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:.88rem}
+.parts li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parts li b{font-variant-numeric:tabular-nums}
+.parts li i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--gc);opacity:.7}
+.grand{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;font-weight:800}
+.empty{padding:22px 12px;text-align:center;color:var(--muted)}
+
+/* ideas */
+.ideas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.idea{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:16px 18px;box-shadow:var(--shadow);transition:transform .2s}
+.idea:hover{transform:translateY(-4px)}
+.idea .head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:800;border:2px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.good{color:var(--good);border-color:var(--good)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.idea .need{font-family:var(--font-display);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;background:var(--soft);border-radius:999px;padding:2px 10px;color:var(--ink)}
+.check{display:flex;align-items:center;gap:8px;padding-bottom:10px;font-weight:700}
+.check input{width:auto;accent-color:var(--accent-strong)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media (max-width:900px){.side{grid-template-columns:minmax(0,1fr)}}
+
+/* saved */
+.saved-list{display:flex;flex-direction:column;gap:10px}
+.saved{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;background:var(--surface2);border:2px solid var(--line);border-radius:20px;padding:12px 18px}
+.saved .acts{display:flex;gap:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#FFF8F4;padding:10px 18px;border-radius:999px;font-weight:800;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center;z-index:60}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .decor svg{animation:none!important}
+}
+
+.foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;margin-top:40px;padding:18px 4px 6px;border-top:2px dashed var(--line);color:var(--muted);font-size:.9rem}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.foot a{color:var(--accent-strong);font-weight:800;text-underline-offset:4px}
+.coffee-link{display:inline-flex;gap:8px;align-items:center;border:2px solid #F0C75A;background:#FFEDB0;color:#4B2A3E!important;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:800;transition:transform .15s}
+.coffee-link:hover{transform:translateY(-2px) rotate(-1deg)}
+.coffee-link svg{flex:none}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wobble" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <symbol id="ball" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="currentColor"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round">
+        <path d="M14 40C35 52 62 52 86 36"/><path d="M12 54C36 68 66 66 90 50"/><path d="M20 72C40 82 64 80 82 68"/>
+        <path d="M38 14C28 34 30 60 44 88"/><path d="M62 13C54 34 56 60 68 84"/>
+      </g>
+      <path d="M84 78C96 86 90 96 76 94C66 93 62 96 54 95" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="hook" viewBox="0 0 220 40">
+      <rect x="4" y="12" width="98" height="16" rx="8" fill="currentColor"/>
+      <rect x="58" y="15" width="24" height="10" rx="5" fill="#fff" opacity=".55"/>
+      <rect x="98" y="17" width="94" height="6" rx="3" fill="#C9B6C2"/>
+      <path d="M188 20H206Q218 20 217 29Q216 35 209 34" fill="none" stroke="#C9B6C2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="needles" viewBox="0 0 140 140">
+      <g stroke="#C9B6C2" stroke-width="6" stroke-linecap="round"><line x1="22" y1="124" x2="116" y2="22"/><line x1="118" y1="124" x2="24" y2="22"/></g>
+      <circle cx="118" cy="18" r="10" fill="var(--n1,#F28DB2)"/><circle cx="22" cy="18" r="10" fill="var(--n2,#8A63D2)"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C7 17.5 2 13.4 2 8.8 2 6.1 4 4 6.6 4c1.9 0 3.7 1 4.6 2.7h1.6C13.700 5 15.500 4 17.400 4 20 4 22 6.100 22 8.800 22 13.400 17 17.500 12 21z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="doodles" aria-hidden="true"></div>
+<div class="decor" aria-hidden="true">
+  <svg class="d-a" viewBox="0 0 100 100"><use href="#ball"/></svg>
+  <svg class="d-b" viewBox="0 0 140 140"><use href="#needles"/></svg>
+  <svg class="d-c" viewBox="0 0 100 100"><use href="#ball"/></svg>
+  <svg class="d-d" viewBox="0 0 100 100"><use href="#ball"/></svg>
+</div>
+
+<header class="top wrap">
+  <div class="bar">
+    <a class="brand" href="#craft" aria-label="Purrchet, back to the start">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ball"/></svg>
+      <div><h1>Purrchet</h1><p>Yarn math, made cozy</p></div>
+    </a>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Craft"><button type="button" data-craft="crochet">Crochet</button><button type="button" data-craft="knit">Knitting</button></div>
+      <div class="seg" role="group" aria-label="Units"><button type="button" data-unit="cm">cm</button><button type="button" data-unit="in">inches</button></div>
+    </div>
+  </div>
+  <nav class="steps" id="steps" aria-label="Steps">
+    <ol>
+      <li><button type="button" data-go="craft"><span class="n">1</span><span class="lab">Craft</span></button></li>
+      <li><button type="button" data-go="make"><span class="n">2</span><span class="lab">Project</span></button></li>
+      <li><button type="button" data-go="yarn"><span class="n">3</span><span class="lab">Yarn</span></button></li>
+      <li><button type="button" data-go="parts"><span class="n">4</span><span class="lab">Parts</span></button></li>
+      <li><button type="button" data-go="result"><span class="n">5</span><span class="lab">Result</span></button></li>
+    </ol>
+  </nav>
+</header>
+
+<main class="wrap stage">
+
+<!-- 1. craft -->
+<section class="slide" data-slide="craft" aria-labelledby="t-craft">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="kicker">hello, crafty friend</p>
+      <h2 class="slide-title" id="t-craft" tabindex="-1">What are we making today?</h2>
+      <p class="lede">Pick your craft and I'll work out how much yarn you need, part by part.</p>
+      <div class="craft-cards">
+        <button type="button" class="craft-card pop" style="--i:1" data-craft="crochet" aria-pressed="false">
+          <svg class="art" viewBox="0 0 220 120" aria-hidden="true"><g filter="url(#wobble)">
+            <use href="#ball" x="6" y="16" width="92" height="92" style="color:#F28DB2"/>
+            <use href="#hook" x="62" y="46" width="150" height="27" transform="rotate(-22 137 60)" style="color:#A98BD9"/>
+          </g></svg>
+          <span class="cc-title">Crochet</span><span class="cc-sub">One hook, lots of loops</span>
+        </button>
+        <button type="button" class="craft-card pop" style="--i:2" data-craft="knit" aria-pressed="false">
+          <svg class="art" viewBox="0 0 220 120" aria-hidden="true"><g filter="url(#wobble)">
+            <use href="#ball" x="124" y="16" width="92" height="92" style="color:#9ED8C6"/>
+            <use href="#needles" x="10" y="2" width="116" height="116" style="--n1:#F28DB2;--n2:#8A63D2"/>
+          </g></svg>
+          <span class="cc-title">Knitting</span><span class="cc-sub">Two needles, endless rows</span>
+        </button>
+      </div>
+      <div class="links">
+        <button type="button" class="linkbtn" data-go="ideas">I have yarn. What can I make?</button>
+        <button type="button" class="linkbtn" data-go="saved">My saved projects</button>
+        <button type="button" class="linkbtn" id="btnContinue" hidden></button>
+      </div>
+    </div>
+    <figure class="meme pop" style="--i:3" id="meme-hero" tabindex="0" role="button" aria-label="Cat picture. Press for another caption.">
+      <div class="meme-art"></div><figcaption></figcaption><small>tap me for another one</small>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. make -->
+<section class="slide" data-slide="make" aria-labelledby="t-make" hidden>
+  <div>
+    <h2 class="slide-title" id="t-make" tabindex="-1">What do you want to make?</h2>
+    <p class="lede">Tell me in your own words, or pick something from the list.</p>
+  </div>
+  <div class="two">
+    <div class="card pop" style="--i:1">
+      <header><h3>Describe it</h3><span class="sub" id="aiHint">Describe a common project and it is matched to a template.</span></header>
+      <label class="lbl" for="prompt" style="display:block;margin-bottom:4px">Your idea</label>
+      <div class="askrow">
+        <input id="prompt" type="text" maxlength="300" placeholder="cardigan with ribbed cuffs, women's large" autocomplete="off">
+        <button type="button" class="btn primary" id="btnAsk">Divide into shapes</button>
+      </div>
+      <p class="status" id="askStatus" role="status"><svg class="spin" id="askSpin" viewBox="0 0 100 100" aria-hidden="true" hidden><use href="#ball"/></svg><span id="askMsg"></span></p>
+      <p class="fine">Try “baby blanket 80 x 100 cm” or “beanie for a child”.</p>
+    </div>
+    <div class="card pop" style="--i:2">
+      <header><h3>Or pick a template</h3></header>
+      <div class="stack">
+        <div class="field"><label for="tplSel">Project</label><select id="tplSel"></select></div>
+        <div class="field"><label for="sizeSel">Size (garments and hats)</label><select id="sizeSel"></select></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn primary" id="btnTpl">Use this template</button><button type="button" class="btn" id="btnClear">Start from nothing</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="slidenav"><button type="button" class="btn ghost" data-go="craft">← Back</button><button type="button" class="btn primary" data-go="yarn">Skip to yarn →</button></div>
+</section>
+
+<!-- 3. yarn -->
+<section class="slide" data-slide="yarn" aria-labelledby="t-yarn" hidden>
+  <div>
+    <h2 class="slide-title" id="t-yarn" tabindex="-1">Choose your yarn and tools</h2>
+    <p class="lede">These are the starting choices. Any single part can still get its own yarn, stitch and hook in the next step.</p>
+  </div>
+  <div class="two">
+    <div class="card pop" style="--i:1">
+      <div class="grid-auto">
+        <div class="field"><label for="pName">Project name</label><input id="pName" type="text" maxlength="60"></div>
+        <div class="field"><label for="dWeight">Yarn thickness</label><select id="dWeight"></select></div>
+        <div class="field"><label for="dFiber">Yarn type</label><select id="dFiber"></select></div>
+        <div class="field"><label for="dHook" id="dHookL">Hook</label><select id="dHook"></select></div>
+        <div class="field"><label for="pWaste">Spare yarn (%)</label><input id="pWaste" type="number" min="0" max="50" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="pTension">Your tension</label>
+          <select id="pTension"><option value="1.1">Tight stitches (+10%)</option><option value="1">Average</option><option value="0.92">Loose stitches (−8%)</option></select></div>
+      </div>
+      <div style="margin-top:14px"><button type="button" class="btn" id="btnApply">Use these for every part</button></div>
+    </div>
+    <div class="card pop" style="--i:2">
+      <header><h3>Your yarn</h3></header>
+      <div id="yarnPrev"></div>
+    </div>
+  </div>
+  <div class="slidenav"><button type="button" class="btn ghost" data-go="make">← Back</button><button type="button" class="btn primary big" data-go="parts">Next: the parts →</button></div>
+</section>
+
+<!-- 4. parts -->
+<section class="slide" data-slide="parts" aria-labelledby="t-parts" hidden>
+  <div>
+    <h2 class="slide-title" id="t-parts" tabindex="-1">Split it into parts</h2>
+    <p class="lede">A sweater is really a few rectangles and a trapezoid or two. Give each part its own shape, stitch, yarn and hook.</p>
+  </div>
+  <div class="card pop" style="--i:1">
+    <div id="exNote" class="note" hidden><span>This is an example cardigan so you can see how it works. Change anything you like.</span><button type="button" id="exClose">Got it</button></div>
+    <div class="rows-head" aria-hidden="true"><span>Part</span><span>Shape</span><span id="hSize">Size (cm)</span><span>Qty</span><span>Stitch</span><span>Yarn thickness</span><span>Yarn type</span><span id="hHook">Hook (mm)</span><span>Yarn needed</span></div>
+    <div class="rows" id="rows"></div>
+    <div class="addrow"><button type="button" class="btn primary" id="btnAdd">+ Add a part</button></div>
+  </div>
+  <div class="slidenav"><button type="button" class="btn ghost" data-go="yarn">← Back</button><button type="button" class="btn primary big" data-go="result">See my yarn →</button></div>
+</section>
+
+<!-- 5. result -->
+<section class="slide" data-slide="result" aria-labelledby="t-result" hidden>
+  <div>
+    <h2 class="slide-title" id="t-result" tabindex="-1">Your yarn shopping list</h2>
+    <p class="lede">Here is how much to buy, and what each piece looks like.</p>
+  </div>
+  <div class="results">
+    <div class="card pop" style="--i:1">
+      <header><h3>Project drawing</h3>
+        <div class="seg" role="group" aria-label="Drawing view"><button type="button" data-view="pieces">Pattern pieces</button><button type="button" data-view="assembled">Assembled</button></div>
+      </header>
+      <div class="viz" id="viz"></div>
+      <div class="legend" id="legend"></div>
+      <p class="fine" id="vizNote" style="margin-top:8px"></p>
+    </div>
+    <div class="tot">
+      <div id="totals"></div>
+      <figure class="meme pop" style="--i:2" id="meme-result" tabindex="0" role="button" aria-label="Cat reacting to your yarn amount. Press for another caption.">
+        <div class="meme-art"></div><figcaption></figcaption><small>tap me for another one</small>
+      </figure>
+      <div class="card pop" style="--i:3">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn primary" id="btnSave">Save project</button>
+          <button type="button" class="btn" id="btnCopy">Copy summary</button>
+          <button type="button" class="btn" id="btnPdf">Download PDF</button>
+        </div>
+        <p class="fine" style="margin-top:10px">Estimates are within about 10–15% for typical tension. Make a swatch and compare before buying all your yarn, and grab one extra skein from the same dye lot.</p>
+        <p style="margin-top:12px"><a class="coffee-link" data-coffee href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>Buy me a coffee</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="slidenav"><button type="button" class="btn ghost" data-go="parts">← Back to parts</button><button type="button" class="btn" data-go="craft">Start a new project</button></div>
+</section>
+
+<!-- ideas -->
+<section class="slide" data-slide="ideas" aria-labelledby="t-ideas" hidden>
+  <div>
+    <h2 class="slide-title" id="t-ideas" tabindex="-1">What can I make with my yarn?</h2>
+    <p class="lede" id="ideaCraft"></p>
+  </div>
+  <div class="side">
+    <div class="card pop" style="--i:1">
+      <div class="grid-auto">
+        <div class="field"><label for="ideaW">Yarn thickness</label><select id="ideaW"></select></div>
+        <div class="field"><label for="ideaF">Yarn type</label><select id="ideaF"></select></div>
+        <div class="field"><label for="ideaAmt">Amount you have</label><input id="ideaAmt" type="number" min="1" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="ideaUnit">Unit</label><select id="ideaUnit"><option value="m">metres</option><option value="yd">yards</option><option value="g">grams</option></select></div>
+        <div class="field"><label for="ideaSize">Size for garments and hats</label><select id="ideaSize"></select></div>
+        <div class="field"><label for="ideaCat">Show</label><select id="ideaCat"><option value="all">Everything</option><option value="Wear">Clothes</option><option value="Accessories">Accessories</option><option value="Home">Home</option><option value="Toys">Toys</option></select></div>
+        <label class="check"><input id="ideaOnly" type="checkbox"> Only what fits</label>
+      </div>
+      <p class="fine" id="ideaSum" style="margin-top:10px"></p>
+    </div>
+    <figure class="meme pop" style="--i:2" id="meme-ideas" tabindex="0" role="button" aria-label="Cat picture. Press for another caption.">
+      <div class="meme-art"></div><figcaption></figcaption><small>tap me for another one</small>
+    </figure>
+  </div>
+  <div class="ideas-grid" id="ideaList"></div>
+  <div class="slidenav"><button type="button" class="btn ghost" data-go="craft">← Back to start</button></div>
+</section>
+
+<!-- saved -->
+<section class="slide" data-slide="saved" aria-labelledby="t-saved" hidden>
+  <div>
+    <h2 class="slide-title" id="t-saved" tabindex="-1">Saved projects</h2>
+    <p class="lede">Kept in this browser on this device.</p>
+  </div>
+  <div class="side">
+    <div class="card pop" style="--i:1"><div class="saved-list" id="savedList"></div></div>
+    <figure class="meme pop" style="--i:2" id="meme-saved" tabindex="0" role="button" aria-label="Cat picture. Press for another caption.">
+      <div class="meme-art"></div><figcaption></figcaption><small>tap me for another one</small>
+    </figure>
+  </div>
+  <div class="slidenav"><button type="button" class="btn ghost" data-go="craft">← Back to start</button></div>
+</section>
+
+</main>
+<footer class="foot wrap"><span>Made with yarn and purrs</span><nav class="foot-links" aria-label="More"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a class="coffee-link" data-coffee href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>Buy me a coffee</a></nav></footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+var uid=function(){return 'p'+Math.random().toString(36).slice(2,8)};
+var trunc=function(s,n){s=String(s);return s.length>n?s.slice(0,n-1)+'…':s};
+
+/* ---------------- data ---------------- */
+var WEIGHTS=[
+ {k:0,label:'0 · Lace',short:'Lace'},{k:1,label:'1 · Fingering / sock',short:'Fingering'},
+ {k:2,label:'2 · Sport',short:'Sport'},{k:3,label:'3 · DK / light',short:'DK'},
+ {k:4,label:'4 · Worsted / aran',short:'Worsted'},{k:5,label:'5 · Bulky / chunky',short:'Bulky'},
+ {k:6,label:'6 · Super bulky',short:'Super bulky'}];
+var FIBERS=[
+ {k:'acrylic',label:'Acrylic',m:1},{k:'wool',label:'Wool / merino',m:1},{k:'cotton',label:'Cotton',m:.8},
+ {k:'blend',label:'Cotton–acrylic blend',m:.9},{k:'bamboo',label:'Bamboo / viscose',m:.85},{k:'alpaca',label:'Alpaca',m:1.1},
+ {k:'silk',label:'Silk blend',m:.95},{k:'mohair',label:'Mohair / brushed',m:1.6},{k:'chenille',label:'Chenille / velvet',m:.8},{k:'linen',label:'Linen',m:.75}];
+var FIB={};FIBERS.forEach(function(f){FIB[f.k]=f});
+/* metres of yarn per 100 cm2 of fabric, by yarn thickness 0..6 (single crochet / stockinette) */
+var BASE_C=[4.2,5.6,7.4,9.2,12,16.5,23];
+var BASE_K=[3.5,4.8,6.3,7.8,10,14,19.5];
+var M100G=[800,400,320,280,200,120,80];
+var HOOK_R=[[1.5,2.25],[2.25,3.5],[3.5,4.5],[4,5.5],[5,6.5],[6.5,9],[9,15]];
+var NEEDLE_R=[[1.5,2.25],[2.25,3.25],[3.25,3.75],[3.75,4.5],[4.5,5.5],[5.5,8],[8,12.75]];
+var DEF_C=[2,3,4,4.5,5.5,8,10];
+var DEF_K=[2,2.75,3.5,4,5,6.5,9];
+var TOOLS=[1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5,3.75,4,4.5,5,5.5,6,6.5,7,8,9,10,12,15];
+var US_C={2.25:'B-1',2.75:'C-2',3.25:'D-3',3.5:'E-4',3.75:'F-5',4:'G-6',4.5:'7',5:'H-8',5.5:'I-9',6:'J-10',6.5:'K-10½',8:'L-11',9:'M/N-13',10:'N/P-15'};
+var US_K={2:'0',2.25:'1',2.75:'2',3.25:'3',3.5:'4',3.75:'5',4:'6',4.5:'7',5:'8',5.5:'9',6:'10',6.5:'10½',8:'11',9:'13',10:'15',12:'17',15:'19'};
+
+var CRO=[
+ {k:'sc',label:'Single crochet (sc)',f:1,eq:'stock'},{k:'hdc',label:'Half double crochet (hdc)',f:.95,eq:'stock'},
+ {k:'dc',label:'Double crochet (dc)',f:.85,eq:'stock'},{k:'tr',label:'Treble crochet (tr)',f:.78,eq:'stock'},
+ {k:'granny',label:'Granny cluster',f:.8,eq:'stock'},{k:'shell',label:'Shell / fan',f:.9,eq:'lace'},
+ {k:'moss',label:'Moss / linen stitch',f:1.05,eq:'moss'},{k:'rib',label:'Ribbing (back-loop hdc/sc)',f:1.2,eq:'rib1'},
+ {k:'waffle',label:'Waffle stitch',f:1.35,eq:'basket'},{k:'puff',label:'Puff stitch',f:1.25,eq:'seed'},
+ {k:'bobble',label:'Bobble stitch',f:1.4,eq:'seed'},{k:'popcorn',label:'Popcorn stitch',f:1.45,eq:'seed'},
+ {k:'cable',label:'Cables (post stitches)',f:1.5,eq:'cable'},{k:'filet',label:'Filet / mesh lace',f:.55,eq:'lace'},
+ {k:'tunisian',label:'Tunisian simple stitch',f:1.15,eq:'stock'},{k:'ami',label:'Amigurumi (tight sc)',f:1.1,eq:'stock'}];
+var KNIT=[
+ {k:'stock',label:'Stockinette',f:1,eq:'sc'},{k:'garter',label:'Garter stitch',f:1.15,eq:'sc'},
+ {k:'rib1',label:'1×1 rib',f:1.2,eq:'rib'},{k:'rib2',label:'2×2 rib',f:1.25,eq:'rib'},
+ {k:'seed',label:'Seed stitch',f:1.15,eq:'moss'},{k:'moss',label:'Moss stitch',f:1.15,eq:'moss'},
+ {k:'basket',label:'Basketweave',f:1.2,eq:'waffle'},{k:'cable',label:'Cables',f:1.5,eq:'cable'},
+ {k:'lace',label:'Lace / eyelet',f:.75,eq:'filet'},{k:'brioche',label:'Brioche',f:1.6,eq:'waffle'},
+ {k:'fair',label:'Stranded colourwork',f:1.3,eq:'sc'},{k:'mosaic',label:'Slip-stitch / mosaic',f:1.15,eq:'moss'}];
+
+var SHAPES={
+ rect:{label:'Rectangle',f:['Width','Height'],def:[30,30,0],area:function(a,b){return a*b}},
+ square:{label:'Square',f:['Side'],def:[22,0,0],area:function(a){return a*a}},
+ circle:{label:'Circle (flat)',f:['Diameter'],def:[10,0,0],area:function(a){return Math.PI*a*a/4}},
+ tri:{label:'Triangle',f:['Base','Height'],def:[100,50,0],area:function(a,b){return a*b/2}},
+ trap:{label:'Trapezoid (sleeve)',f:['Top','Bottom','Height'],def:[35,21,38],area:function(a,b,c){return (a+b)/2*c}},
+ tube:{label:'Tube (worked round)',f:['Around','Length'],def:[50,20,0],area:function(a,b){return a*b}},
+ hex:{label:'Hexagon',f:['Side'],def:[8,0,0],area:function(a){return 3*Math.sqrt(3)/2*a*a}},
+ sphere:{label:'Sphere (amigurumi)',f:['Diameter'],def:[10,0,0],area:function(a){return Math.PI*a*a}},
+ custom:{label:'Custom area',f:['Area'],def:[500,0,0],area:function(a){return a}}
+};
+var SHAPE_KEYS=Object.keys(SHAPES);
+
+var SIZES={
+ baby:{label:'Baby (6–12 months)',chest:52,len:28,sl:20,arm:20,cuff:12,neck:34,head:44},
+ child:{label:'Child (4–6 years)',chest:70,len:40,sl:30,arm:26,cuff:15,neck:38,head:50},
+ xs:{label:'Adult XS',chest:88,len:56,sl:42,arm:31,cuff:19,neck:44,head:54},
+ s:{label:'Adult S',chest:94,len:58,sl:43,arm:33,cuff:20,neck:45,head:54},
+ m:{label:'Adult M',chest:100,len:60,sl:44,arm:35,cuff:21,neck:46,head:56},
+ l:{label:'Adult L',chest:108,len:62,sl:45,arm:37,cuff:22,neck:47,head:56},
+ xl:{label:'Adult XL',chest:116,len:64,sl:46,arm:39,cuff:23,neck:48,head:58},
+ xxl:{label:'Adult 2XL',chest:124,len:66,sl:47,arm:41,cuff:24,neck:49,head:58}
+};
+var SIZE_KEYS=['baby','child','xs','s','m','l','xl','xxl'];
+
+function stFor(kind,craft,main){
+  if(kind==='main')return main;
+  if(kind==='rib')return craft==='knit'?'rib1':'rib';
+  return craft==='knit'?'garter':'sc';
+}
+/* n name, s shape, d dims (cm), q qty, k stitch role, r role */
+var T=[
+ {id:'pullover',name:'Pullover sweater',cat:'Wear',sized:true,desc:'Front, back, two sleeves and ribbing.',
+  st:{crochet:['hdc','dc','sc'],knit:['stock','garter','cable']},
+  build:function(z){return [
+   {n:'Front and back',s:'rect',d:[z.chest/2,z.len-6],q:2,k:'main',r:'body'},
+   {n:'Sleeves',s:'trap',d:[z.arm,z.cuff,z.sl-6],q:2,k:'main',r:'sleeve'},
+   {n:'Hem ribbing',s:'rect',d:[z.chest,6],q:1,k:'rib'},
+   {n:'Cuffs',s:'rect',d:[z.cuff,6],q:2,k:'rib'},
+   {n:'Neckband',s:'rect',d:[z.neck,3],q:1,k:'rib'}]}},
+ {id:'cardigan',name:'Cardigan',cat:'Wear',sized:true,desc:'Back, two fronts, sleeves, hem, cuffs and button bands.',
+  st:{crochet:['dc','hdc','granny'],knit:['stock','garter','seed']},
+  build:function(z){return [
+   {n:'Back',s:'rect',d:[z.chest/2,z.len-6],q:1,k:'main',r:'back'},
+   {n:'Fronts',s:'rect',d:[z.chest/4,z.len-6],q:2,k:'main',r:'front'},
+   {n:'Sleeves',s:'trap',d:[z.arm,z.cuff,z.sl-6],q:2,k:'main',r:'sleeve'},
+   {n:'Hem ribbing',s:'rect',d:[z.chest,6],q:1,k:'rib'},
+   {n:'Cuffs',s:'rect',d:[z.cuff,6],q:2,k:'rib'},
+   {n:'Button bands',s:'rect',d:[7,z.len],q:2,k:'rib'}]}},
+ {id:'vest',name:'Vest',cat:'Wear',sized:true,desc:'Sleeveless top with ribbed hem, armholes and neck.',
+  st:{crochet:['hdc','sc','moss'],knit:['stock','seed','garter']},
+  build:function(z){return [
+   {n:'Front and back',s:'rect',d:[z.chest/2,z.len-6],q:2,k:'main',r:'body'},
+   {n:'Hem ribbing',s:'rect',d:[z.chest,6],q:1,k:'rib'},
+   {n:'Armhole bands',s:'rect',d:[z.arm*1.3,3],q:2,k:'rib'},
+   {n:'Neckband',s:'rect',d:[z.neck,3],q:1,k:'rib'}]}},
+ {id:'beanie',name:'Beanie',cat:'Wear',sized:true,desc:'Ribbed brim, body and a flat crown.',
+  st:{crochet:['hdc','sc','moss'],knit:['rib1','stock','seed']},
+  build:function(z){var h=z.head*.9;return [
+   {n:'Brim',s:'tube',d:[h,6],q:1,k:'rib'},
+   {n:'Hat body',s:'tube',d:[h,14],q:1,k:'main'},
+   {n:'Crown',s:'circle',d:[h/Math.PI,0,0],q:1,k:'main'}]}},
+ {id:'scarf',name:'Scarf',cat:'Accessories',desc:'A long rectangle, 22 × 170 cm.',main:true,
+  st:{crochet:['dc','hdc','moss'],knit:['garter','rib1','seed']},
+  build:function(){return [{n:'Scarf',s:'rect',d:[22,170],q:1,k:'main',m:1}]}},
+ {id:'cowl',name:'Cowl',cat:'Accessories',desc:'A wide loop, 64 cm around and 28 cm tall.',
+  st:{crochet:['hdc','waffle','moss'],knit:['rib1','garter','seed']},
+  build:function(){return [{n:'Cowl',s:'tube',d:[64,28],q:1,k:'main'}]}},
+ {id:'headband',name:'Ear-warmer headband',cat:'Accessories',desc:'A short band, 10 × 50 cm.',
+  st:{crochet:['hdc','moss','sc'],knit:['rib1','garter']},
+  build:function(){return [{n:'Band',s:'rect',d:[10,50],q:1,k:'main'}]}},
+ {id:'mitts',name:'Fingerless mitts',cat:'Accessories',desc:'A pair with ribbed cuffs.',
+  st:{crochet:['hdc','sc'],knit:['rib1','stock']},
+  build:function(){return [{n:'Mitt body',s:'tube',d:[20,15],q:2,k:'main'},{n:'Mitt cuffs',s:'tube',d:[20,5],q:2,k:'rib'}]}},
+ {id:'socks',name:'Socks',cat:'Accessories',desc:'A pair with cuff, leg, foot and toe.',
+  st:{crochet:['sc','hdc'],knit:['stock','rib2']},
+  build:function(){return [
+   {n:'Sock cuffs',s:'tube',d:[22,6],q:2,k:'rib'},{n:'Sock legs',s:'tube',d:[22,14],q:2,k:'main'},
+   {n:'Sock feet',s:'tube',d:[22,18],q:2,k:'main'},{n:'Toes',s:'circle',d:[7,0,0],q:2,k:'main'}]}},
+ {id:'dishcloth',name:'Dishcloths (set of 3)',cat:'Home',desc:'Three 22 cm squares.',
+  st:{crochet:['sc','moss','waffle'],knit:['garter','seed','basket']},
+  build:function(){return [{n:'Dishcloths',s:'square',d:[22],q:3,k:'main'}]}},
+ {id:'coasters',name:'Coasters (set of 4)',cat:'Home',desc:'Four 10 cm circles.',
+  st:{crochet:['sc','hdc'],knit:['garter','seed']},
+  build:function(){return [{n:'Coasters',s:'circle',d:[10],q:4,k:'main'}]}},
+ {id:'babyblanket',name:'Baby blanket',cat:'Home',desc:'75 × 90 cm with a plain border.',main:true,
+  st:{crochet:['dc','granny','shell'],knit:['garter','seed','basket']},
+  build:function(){return [
+   {n:'Blanket',s:'rect',d:[75,90],q:1,k:'main',m:1},
+   {n:'Border top and bottom',s:'rect',d:[75,5],q:2,k:'edge'},{n:'Border sides',s:'rect',d:[5,90],q:2,k:'edge'}]}},
+ {id:'throw',name:'Throw blanket',cat:'Home',desc:'125 × 150 cm with a border.',main:true,
+  st:{crochet:['granny','dc','hdc'],knit:['garter','seed','basket']},
+  build:function(){return [
+   {n:'Blanket',s:'rect',d:[125,150],q:1,k:'main',m:1},
+   {n:'Border top and bottom',s:'rect',d:[125,6],q:2,k:'edge'},{n:'Border sides',s:'rect',d:[6,150],q:2,k:'edge'}]}},
+ {id:'granny',name:'Granny square blanket',cat:'Home',desc:'35 squares of 15 cm (5 × 7), plus a border.',
+  st:{crochet:['granny','dc'],knit:['garter','stock']},
+  build:function(){return [
+   {n:'Squares',s:'square',d:[15],q:35,k:'main'},
+   {n:'Border top and bottom',s:'rect',d:[75,6],q:2,k:'edge'},{n:'Border sides',s:'rect',d:[6,105],q:2,k:'edge'}]}},
+ {id:'cushion',name:'Cushion cover',cat:'Home',desc:'Two 40 cm squares.',
+  st:{crochet:['hdc','granny','bobble'],knit:['stock','cable','seed']},
+  build:function(){return [{n:'Front and back',s:'square',d:[40],q:2,k:'main'}]}},
+ {id:'tote',name:'Tote bag',cat:'Accessories',desc:'Two panels, a base and two handles.',
+  st:{crochet:['sc','moss'],knit:['stock','garter']},
+  build:function(){return [
+   {n:'Bag panels',s:'rect',d:[36,34],q:2,k:'main'},{n:'Base',s:'rect',d:[36,12],q:1,k:'main'},{n:'Handles',s:'rect',d:[4,60],q:2,k:'edge'}]}},
+ {id:'shawl',name:'Triangle shawl',cat:'Wear',desc:'180 cm wide and 90 cm deep.',
+  st:{crochet:['shell','granny','filet'],knit:['lace','garter','stock']},
+  build:function(){return [{n:'Shawl',s:'tri',d:[180,90],q:1,k:'main'}]}},
+ {id:'bear',name:'Small teddy bear',cat:'Toys',desc:'Head, body, arms, legs and ears.',
+  st:{crochet:['ami','sc'],knit:['stock','garter']},
+  build:function(){return [
+   {n:'Head',s:'sphere',d:[10],q:1,k:'main'},{n:'Body',s:'sphere',d:[11],q:1,k:'main'},
+   {n:'Arms',s:'tube',d:[7,5],q:2,k:'main'},{n:'Legs',s:'tube',d:[9,5],q:2,k:'main'},{n:'Ears',s:'circle',d:[3.5],q:2,k:'main'}]}}
+];
+var TPL={};T.forEach(function(t){TPL[t.id]=t});
+
+/* ---------------- state ---------------- */
+var S={craft:'crochet',unit:'cm',name:'My project',waste:10,tension:1,
+  def:{weight:4,fiber:'acrylic',hook:5.5},rows:[],balls:{},tpl:null,view:'pieces',example:false,
+  ideas:{weight:4,fiber:'acrylic',amount:600,unit:'m',size:'m',cat:'all',only:false},
+  startSize:'m',startTpl:'cardigan'};
+var LAST=null,cur=null;
+var lsOK=true;
+var LS_STATE='yardwise.v1',LS_SAVED='yardwise.saved.v1';
+
+/* ---------------- calculation ---------------- */
+function stList(craft){return craft==='knit'?KNIT:CRO}
+function mainStitch(craft){return (craft||S.craft)==='knit'?'stock':'sc'}
+function toolRange(craft,w){return (craft==='knit'?NEEDLE_R:HOOK_R)[w]}
+function snapTool(mm){var b=TOOLS[0],bd=1e9;TOOLS.forEach(function(t){var d=Math.abs(t-mm);if(d<bd){bd=d;b=t}});return b}
+function recTool(craft,w,stitch){var t=(craft==='knit'?DEF_K:DEF_C)[w];if(craft==='crochet'&&stitch==='ami')t=snapTool(t*.8);return t}
+function toolAdj(craft,w,mm){var r=toolRange(craft,w),mid=(r[0]+r[1])/2;return clamp(1-.25*(mm/mid-1),.75,1.25)}
+function stitchFactor(craft,key){var l=stList(craft);for(var i=0;i<l.length;i++)if(l[i].k===key)return l[i].f;return l[0].f}
+function shapeArea(shape,d){var sh=SHAPES[shape]||SHAPES.rect;var v=[];for(var i=0;i<sh.f.length;i++)v.push(+d[i]||0);return Math.max(0,sh.area.apply(null,v))}
+function rowArea(r){return shapeArea(r.shape,r.d)*Math.max(0,+r.qty||0)}
+function metres(area,craft,weight,stitch,hook,ten){return area/100*(craft==='knit'?BASE_K:BASE_C)[weight]*stitchFactor(craft,stitch)*toolAdj(craft,weight,hook)*ten}
+function rowMetres(r,craft,ten){return metres(rowArea(r),craft,r.weight,r.stitch,r.hook,ten)}
+function compute(st){
+  st=st||S;var groups=[],gmap={};
+  var rows=st.rows.map(function(r){
+    var m=rowMetres(r,st.craft,st.tension),key=r.weight+'|'+r.fiber,g=gmap[key];
+    if(!g){g=gmap[key]={key:key,weight:r.weight,fiber:r.fiber,raw:0,parts:[],idx:groups.length};groups.push(g)}
+    g.raw+=m;g.parts.push({r:r,m:m});return {r:r,m:m,g:g.idx};
+  });
+  groups.forEach(function(g){
+    var f=FIB[g.fiber]||FIB.acrylic;
+    g.total=g.raw*(1+st.waste/100);g.mPerG=M100G[g.weight]*f.m/100;g.grams=g.total/g.mPerG;
+    g.ballG=(st.balls&&st.balls[g.key])||100;g.balls=g.total>0?Math.ceil(g.grams/g.ballG-1e-9):0;
+  });
+  return {rows:rows,groups:groups,grand:groups.reduce(function(a,g){return a+g.total},0)};
+}
+function needFor(t,z,main,weight,craft){
+  var sum=0;t.build(z).forEach(function(p){
+    var s=stFor(p.k,craft,main);
+    sum+=metres(shapeArea(p.s,p.d)*p.q,craft,weight,s,recTool(craft,weight,s),1);
+  });
+  return sum*1.1;
+}
+
+/* ---------------- formatting ---------------- */
+var nf=new Intl.NumberFormat(undefined,{maximumFractionDigits:0});
+function fmt(n){n=+n||0;return n<10?(Math.round(n*10)/10).toString():nf.format(Math.round(n))}
+function toolLabel(mm,craft){var us=(craft==='knit'?US_K:US_C)[mm];return mm+' mm'+(us?' · US '+us:'')}
+function uf(shape){if(shape==='custom')return S.unit==='in'?2.54*2.54:1;return S.unit==='in'?2.54:1}
+function showDim(v,shape){return String(Math.round(((+v||0)/uf(shape))*10)/10)}
+function unitTxt(){return S.unit==='in'?'in':'cm'}
+function dimText(r){
+  var u=unitTxt(),d=r.d.map(function(x){return Math.round((+x||0)/uf(r.shape)*10)/10});
+  switch(r.shape){
+   case 'circle':case 'sphere':return 'Ø'+d[0]+' '+u;
+   case 'square':return d[0]+'×'+d[0]+' '+u;
+   case 'hex':return 'side '+d[0]+' '+u;
+   case 'trap':return d[0]+'→'+d[1]+' × '+d[2]+' '+u;
+   case 'custom':return d[0]+' '+u+'²';
+   case 'tube':return 'round '+d[0]+'×'+d[1]+' '+u;
+   default:return d[0]+'×'+d[1]+' '+u;
+  }
+}
+
+/* ---------------- persistence ---------------- */
+function snapshot(){return {craft:S.craft,unit:S.unit,name:S.name,waste:S.waste,tension:S.tension,def:S.def,rows:S.rows,balls:S.balls,tpl:S.tpl,ideas:S.ideas,startSize:S.startSize,startTpl:S.startTpl}}
+function cleanRow(x,craft){
+  if(!x||typeof x!=='object')return null;
+  var shape=SHAPES[x.shape]?x.shape:'rect',sh=SHAPES[shape],d=[0,0,0];
+  for(var i=0;i<3;i++)d[i]=isFinite(+(x.d&&x.d[i]))?Math.max(0,+x.d[i]):0;
+  var keys=stList(craft).map(function(s){return s.k});
+  var w=+x.weight;w=(w>=0&&w<=6)?Math.round(w):4;
+  return {id:uid(),name:String(x.name||'Part').slice(0,40),shape:shape,d:d,qty:isFinite(+x.qty)?Math.max(0,+x.qty):1,
+    stitch:keys.indexOf(x.stitch)>=0?x.stitch:mainStitch(craft),weight:w,fiber:FIB[x.fiber]?x.fiber:'acrylic',
+    hook:snapTool(isFinite(+x.hook)&&+x.hook>0?+x.hook:recTool(craft,w)),role:typeof x.role==='string'?x.role.slice(0,12):''};
+}
+function applyState(o){
+  if(!o||typeof o!=='object')return false;
+  S.craft=o.craft==='knit'?'knit':'crochet';S.unit=o.unit==='in'?'in':'cm';
+  S.name=String(o.name||'My project').slice(0,60);S.waste=clamp(+o.waste||0,0,50);
+  S.tension=[1.1,1,.92].indexOf(+o.tension)>=0?+o.tension:1;
+  var dw=o.def&&+o.def.weight;dw=(dw>=0&&dw<=6)?Math.round(dw):4;
+  S.def={weight:dw,fiber:(o.def&&FIB[o.def.fiber])?o.def.fiber:'acrylic',hook:snapTool((o.def&&+o.def.hook)||recTool(S.craft,dw))};
+  S.rows=(Array.isArray(o.rows)?o.rows:[]).slice(0,60).map(function(r){return cleanRow(r,S.craft)}).filter(Boolean);
+  S.balls={};if(o.balls&&typeof o.balls==='object')Object.keys(o.balls).forEach(function(k){var v=+o.balls[k];if(/^[0-6]\|[a-z]+$/.test(k)&&v>0&&v<5000)S.balls[k]=v});
+  S.tpl=o.tpl&&TPL[o.tpl.id]?{id:o.tpl.id,size:SIZES[o.tpl.size]?o.tpl.size:'m'}:null;
+  if(o.ideas&&typeof o.ideas==='object'){var i=o.ideas;
+    S.ideas={weight:(+i.weight>=0&&+i.weight<=6)?Math.round(+i.weight):4,fiber:FIB[i.fiber]?i.fiber:'acrylic',amount:(+i.amount>0)?+i.amount:600,
+      unit:['m','yd','g'].indexOf(i.unit)>=0?i.unit:'m',size:SIZES[i.size]?i.size:'m',cat:['all','Wear','Accessories','Home','Toys'].indexOf(i.cat)>=0?i.cat:'all',only:!!i.only}}
+  if(SIZES[o.startSize])S.startSize=o.startSize;if(TPL[o.startTpl])S.startTpl=o.startTpl;
+  return true;
+}
+var saveTimer=null;
+function save(){clearTimeout(saveTimer);saveTimer=setTimeout(function(){try{localStorage.setItem(LS_STATE,JSON.stringify(snapshot()))}catch(e){lsOK=false}},400)}
+function loadState(){try{var t=localStorage.getItem(LS_STATE);if(t)return JSON.parse(t)}catch(e){lsOK=false}return null}
+function readSaved(){try{var a=JSON.parse(localStorage.getItem(LS_SAVED)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function writeSaved(a){try{localStorage.setItem(LS_SAVED,JSON.stringify(a));return true}catch(e){return false}}
+
+/* ---------------- templates & rows ---------------- */
+function mkRow(p){
+  var craft=S.craft,w=(p.weight!=null)?p.weight:S.def.weight,st=p.stitch||mainStitch(craft);
+  return {id:uid(),name:p.name||'New part',shape:p.shape||'rect',d:[+(p.d&&p.d[0])||0,+(p.d&&p.d[1])||0,+(p.d&&p.d[2])||0],
+    qty:p.qty!=null?p.qty:1,stitch:st,weight:w,fiber:p.fiber||S.def.fiber,hook:p.hook!=null?p.hook:(p.useDef?S.def.hook:recTool(craft,w,st)),role:p.role||''};
+}
+function tplRows(id,sizeKey,opts){
+  opts=opts||{};var t=TPL[id],z=SIZES[sizeKey]||SIZES.m,main=opts.main||t.st[S.craft][0];
+  return t.build(z).map(function(p){
+    var d=p.d.slice();
+    if(opts.dims&&p.m){d[0]=opts.dims[0];d[1]=opts.dims[1]}
+    return mkRow({name:p.n,shape:p.s,d:d,qty:p.q,stitch:stFor(p.k,S.craft,main),role:p.r||'',weight:opts.weight,fiber:opts.fiber});
+  });
+}
+function loadTemplate(id,sizeKey,opts){
+  opts=opts||{};
+  if(opts.weight!=null){S.def.weight=opts.weight;S.def.hook=recTool(S.craft,opts.weight)}
+  if(opts.fiber)S.def.fiber=opts.fiber;
+  S.rows=tplRows(id,sizeKey,opts);S.tpl={id:id,size:sizeKey};S.balls={};
+  S.name=TPL[id].name+(TPL[id].sized?' ('+SIZES[sizeKey].label+')':'');
+  S.example=!!opts.example;
+}
+function eqStitch(from,to,key){var l=stList(from),e=null;for(var i=0;i<l.length;i++)if(l[i].k===key)e=l[i].eq;var tl=stList(to);for(var j=0;j<tl.length;j++)if(tl[j].k===e)return e;return mainStitch(to)}
+
+/* ---------------- rendering: parts table ---------------- */
+function opts(list,sel,val,lab){return list.map(function(x){var v=val(x);return '<option value="'+esc(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+esc(lab(x))+'</option>'}).join('')}
+function toolOpts(sel){return TOOLS.map(function(t){return '<option value="'+t+'"'+(t===+sel?' selected':'')+'>'+esc(toolLabel(t,S.craft))+'</option>'}).join('')}
+function hintFor(r){var rg=toolRange(S.craft,r.weight),warn=r.hook<rg[0]-.01||r.hook>rg[1]+.01;return {t:warn?'outside the usual '+rg[0]+'–'+rg[1]+' mm':'usual '+rg[0]+'–'+rg[1]+' mm',w:warn}}
+function rowHTML(r){
+  var sh=SHAPES[r.shape]||SHAPES.rect,id=r.id,hn=hintFor(r),tool=S.craft==='knit'?'Needle':'Hook';
+  var dims=sh.f.map(function(f,i){return '<div class="dim"><input id="'+id+'-d'+i+'" data-f="d'+i+'" type="number" inputmode="decimal" step="0.1" min="0" value="'+showDim(r.d[i],r.shape)+'" aria-label="'+esc(r.name)+' '+f.toLowerCase()+'"><span>'+f.toLowerCase()+'</span></div>'}).join('');
+  return '<div class="row" data-id="'+id+'">'
+   +'<div class="cell c-name"><label class="lbl" for="'+id+'-name">Part</label><input id="'+id+'-name" data-f="name" type="text" maxlength="40" value="'+esc(r.name)+'"></div>'
+   +'<div class="cell c-shape"><label class="lbl" for="'+id+'-shape">Shape</label><select id="'+id+'-shape" data-f="shape">'+opts(SHAPE_KEYS,r.shape,function(k){return k},function(k){return SHAPES[k].label})+'</select></div>'
+   +'<div class="cell c-dims"><span class="lbl">Size ('+(r.shape==='custom'?unitTxt()+'²':unitTxt())+')</span><div class="dims">'+dims+'</div></div>'
+   +'<div class="cell c-qty"><label class="lbl" for="'+id+'-qty">Qty</label><input id="'+id+'-qty" data-f="qty" type="number" min="0" step="1" inputmode="numeric" value="'+(+r.qty||0)+'"></div>'
+   +'<div class="cell c-stitch"><label class="lbl" for="'+id+'-stitch">Stitch</label><select id="'+id+'-stitch" data-f="stitch">'+opts(stList(S.craft),r.stitch,function(x){return x.k},function(x){return x.label})+'</select></div>'
+   +'<div class="cell c-weight"><label class="lbl" for="'+id+'-weight">Yarn thickness</label><select id="'+id+'-weight" data-f="weight">'+opts(WEIGHTS,r.weight,function(x){return x.k},function(x){return x.label})+'</select></div>'
+   +'<div class="cell c-fiber"><label class="lbl" for="'+id+'-fiber">Yarn type</label><select id="'+id+'-fiber" data-f="fiber">'+opts(FIBERS,r.fiber,function(x){return x.k},function(x){return x.label})+'</select></div>'
+   +'<div class="cell c-hook"><label class="lbl" for="'+id+'-hook">'+tool+' (mm)</label><select id="'+id+'-hook" data-f="hook">'+toolOpts(r.hook)+'</select><span class="hint'+(hn.w?' warn':'')+'" data-hint>'+esc(hn.t)+'</span></div>'
+   +'<div class="cell c-m"><span class="lbl">Yarn needed</span><output class="m" data-m>0 m</output></div>'
+   +'<button type="button" class="del" aria-label="Remove '+esc(r.name)+'" title="Remove part">×</button>'
+   +'</div>';
+}
+function renderRows(){
+  var el=$('#rows');
+  el.innerHTML=S.rows.length?S.rows.map(rowHTML).join(''):'<div class="empty">No parts yet. Add a part, load a template, or describe your project above.</div>';
+  $('#hSize').textContent='Size ('+unitTxt()+')';$('#hHook').textContent=(S.craft==='knit'?'Needle':'Hook')+' (mm)';
+}
+function findRow(id){for(var i=0;i<S.rows.length;i++)if(S.rows[i].id===id)return S.rows[i];return null}
+
+/* ---------------- rendering: header, settings ---------------- */
+function renderChrome(){
+  $$('[data-craft]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.craft===S.craft)});
+  $$('[data-unit]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.unit===S.unit)});
+  $$('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===S.view)});
+  $('#pName').value=S.name;$('#pWaste').value=S.waste;$('#pTension').value=String(S.tension);
+  $('#dWeight').innerHTML=opts(WEIGHTS,S.def.weight,function(x){return x.k},function(x){return x.label});
+  $('#dFiber').innerHTML=opts(FIBERS,S.def.fiber,function(x){return x.k},function(x){return x.label});
+  $('#dHook').innerHTML=toolOpts(S.def.hook);$('#dHookL').textContent='Default '+(S.craft==='knit'?'needle':'hook');
+  $('#exNote').hidden=!S.example;
+  renderYarnPreview();
+  $('#ideaCraft').textContent='Showing ideas for '+(S.craft==='knit'?'knitting':'crochet')+'. Use the switch at the top to change.';
+}
+function renderStart(){
+  var groups={Wear:'Clothes',Accessories:'Accessories',Home:'Home',Toys:'Toys'},h='';
+  Object.keys(groups).forEach(function(c){h+='<optgroup label="'+groups[c]+'">'+T.filter(function(t){return t.cat===c}).map(function(t){return '<option value="'+t.id+'"'+(t.id===S.startTpl?' selected':'')+'>'+esc(t.name)+'</option>'}).join('')+'</optgroup>'});
+  $('#tplSel').innerHTML=h;
+  $('#sizeSel').innerHTML=opts(SIZE_KEYS,S.startSize,function(k){return k},function(k){return SIZES[k].label});
+  syncSizeSel();
+}
+function syncSizeSel(){$('#sizeSel').disabled=!TPL[$('#tplSel').value].sized}
+
+/* ---------------- refresh (outputs) ---------------- */
+function refresh(){
+  LAST=compute();
+  $$('.row',$('#rows')).forEach(function(el){
+    var c=LAST.rows.filter(function(x){return x.r.id===el.dataset.id})[0];if(!c)return;
+    el.style.setProperty('--gc','var(--d'+(c.g%6+1)+')');
+    el.querySelector('[data-m]').textContent=fmt(c.m)+' m';
+  });
+  renderTotals();
+  if(cur==='result'){drawViz();updateResultMeme()}
+  save();
+}
+function gcol(i){return 'var(--d'+(i%6+1)+')'}
+function groupName(g){return WEIGHTS[g.weight].short+' · '+(FIB[g.fiber]||FIB.acrylic).label}
+function renderTotals(){
+  var el=$('#totals');
+  if(!LAST.rows.length){el.innerHTML='<div class="card empty">Totals appear here once you add a part.</div>';return}
+  var h=LAST.groups.map(function(g){
+    var max=Math.max.apply(null,g.parts.map(function(p){return p.m}))||1;
+    return '<article class="gcard" style="--gc:'+gcol(g.idx)+'" data-key="'+g.key+'"><h3><span class="sw"></span>'+esc(groupName(g))+'</h3>'
+     +'<div class="big"><strong data-t>'+fmt(g.total)+'</strong><span>metres</span><span class="alt">≈ '+fmt(g.total*1.09361)+' yd · '+fmt(g.grams)+' g</span></div>'
+     +'<div class="skein"><label for="gb-'+g.key.replace('|','-')+'">Skein size</label><input class="gball" id="gb-'+g.key.replace('|','-')+'" type="number" min="10" max="2000" step="10" value="'+g.ballG+'" data-key="'+g.key+'"><span>g</span><span>→</span><b data-bo>'+g.balls+' skein'+(g.balls===1?'':'s')+'</b><span class="fine" data-bm>≈ '+fmt(g.ballG*g.mPerG)+' m each</span></div>'
+     +'<ul class="parts">'+g.parts.filter(function(p){return p.m>0}).map(function(p){return '<li><span>'+esc(p.r.name)+(p.r.qty>1?' ×'+(+p.r.qty):'')+'</span><b>'+fmt(p.m)+' m</b><i style="width:'+Math.max(3,Math.round(p.m/max*100))+'%"></i></li>'}).join('')+'</ul></article>';
+  }).join('');
+  if(LAST.groups.length>1)h+='<div class="grand card"><span>All yarns together</span><span>'+fmt(LAST.grand)+' m</span></div>';
+  h+='<p class="fine">Includes '+S.waste+'% spare for joins, swatching and finishing.</p>';
+  el.innerHTML=h;
+}
+function updateSkein(key){
+  var g=LAST.groups.filter(function(x){return x.key===key})[0];if(!g)return;
+  g.ballG=S.balls[key]||100;g.balls=g.total>0?Math.ceil(g.grams/g.ballG-1e-9):0;
+  var a=$('[data-key="'+key+'"].gcard');if(!a)return;
+  a.querySelector('[data-bo]').textContent=g.balls+' skein'+(g.balls===1?'':'s');
+  a.querySelector('[data-bm]').textContent='≈ '+fmt(g.ballG*g.mPerG)+' m each';
+}
+
+/* ---------------- drawing ---------------- */
+function bbox(r){
+  var d=r.d.map(function(x){return +x||0});
+  switch(r.shape){
+   case 'rect':case 'tube':case 'tri':return [d[0],d[1]];
+   case 'square':return [d[0],d[0]];
+   case 'circle':case 'sphere':return [d[0],d[0]];
+   case 'trap':return [Math.max(d[0],d[1]),d[2]];
+   case 'hex':return [2*d[0],Math.sqrt(3)*d[0]];
+   default:var s=Math.sqrt(Math.max(d[0],1));return [s,s];
+  }
+}
+function shapeSVG(r,x,y,w,h,cls,extra){
+  var st='style="--c:'+extra+'"',c='class="piece '+cls+'"',d=r.d.map(function(v){return +v||0});
+  switch(r.shape){
+   case 'circle':return '<ellipse '+c+' '+st+' cx="'+(x+w/2)+'" cy="'+(y+h/2)+'" rx="'+w/2+'" ry="'+h/2+'"/>';
+   case 'sphere':return '<ellipse '+c+' '+st+' cx="'+(x+w/2)+'" cy="'+(y+h/2)+'" rx="'+w/2+'" ry="'+h/2+'"/>'
+      +(cls?'':'<ellipse class="arc" style="--c:'+extra+'" cx="'+(x+w/2)+'" cy="'+(y+h/2)+'" rx="'+w*.28+'" ry="'+h/2+'"/><ellipse class="arc" style="--c:'+extra+'" cx="'+(x+w/2)+'" cy="'+(y+h/2)+'" rx="'+w/2+'" ry="'+h*.16+'"/>');
+   case 'tri':return '<polygon '+c+' '+st+' points="'+x+','+(y+h)+' '+(x+w)+','+(y+h)+' '+(x+w/2)+','+y+'"/>';
+   case 'trap':var m=Math.max(d[0],d[1])||1,ta=w*d[0]/m,tb=w*d[1]/m,cx=x+w/2;
+      return '<polygon '+c+' '+st+' points="'+(cx-ta/2)+','+y+' '+(cx+ta/2)+','+y+' '+(cx+tb/2)+','+(y+h)+' '+(cx-tb/2)+','+(y+h)+'"/>';
+   case 'hex':return '<polygon '+c+' '+st+' points="'+(x+w*.25)+','+y+' '+(x+w*.75)+','+y+' '+(x+w)+','+(y+h/2)+' '+(x+w*.75)+','+(y+h)+' '+(x+w*.25)+','+(y+h)+' '+x+','+(y+h/2)+'"/>';
+   case 'tube':return '<rect '+c+' '+st+' x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3"/>'+(cls?'':'<line class="seam" style="--c:'+extra+'" x1="'+(x+w-Math.min(8,w*.12))+'" y1="'+(y+2)+'" x2="'+(x+w-Math.min(8,w*.12))+'" y2="'+(y+h-2)+'"/>');
+   default:return '<rect '+c+' '+st+' x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3"/>';
+  }
+}
+function pack(items,W,s){
+  var gap=14,pad=12,x=pad,y=pad,rowH=0,placed=[];
+  items.forEach(function(it){
+    var pw=Math.max(it.bw*s,16),ph=Math.max(it.bh*s,16),cw=Math.max(pw,108),ch=ph+58;
+    if(x+cw>W-pad&&x>pad){x=pad;y+=rowH+gap;rowH=0}
+    placed.push({it:it,x:x,y:y,pw:pw,ph:ph,cw:cw,ch:ch});x+=cw+gap;rowH=Math.max(rowH,ch);
+  });
+  return {placed:placed,H:y+rowH+pad+28};
+}
+function drawPieces(W){
+  var items=LAST.rows.filter(function(x){var b=bbox(x.r);return b[0]>0&&b[1]>0&&x.r.qty>0}).map(function(x){var b=bbox(x.r);return {r:x.r,m:x.m,g:x.g,bw:b[0],bh:b[1]}});
+  if(!items.length)return null;
+  var maxDim=Math.max.apply(null,items.map(function(i){return Math.max(i.bw,i.bh)}));
+  var s=Math.min(5,(W-24)/maxDim),res=pack(items,W,s),n=0;
+  while(res.H>560&&s>.35&&n<40){s*=.92;res=pack(items,W,s);n++}
+  var gridCm=S.unit==='in'?2.54*4:10,g=gridCm*s,out='';
+  out+='<defs><pattern id="gp" width="'+g+'" height="'+g+'" patternUnits="userSpaceOnUse"><path class="gl" d="M'+g+' 0H0V'+g+'"/></pattern></defs><rect width="'+W+'" height="'+res.H+'" fill="url(#gp)"/>';
+  res.placed.forEach(function(p){
+    var r=p.it.r,col=gcol(p.it.g),ox=p.x+(p.cw-p.pw)/2,oy=p.y;
+    if(r.qty>=4)out+=shapeSVG(r,ox+10,oy+10,p.pw,p.ph,'ghost',col);
+    if(r.qty>=2)out+=shapeSVG(r,ox+5,oy+5,p.pw,p.ph,'ghost',col);
+    out+=shapeSVG(r,ox,oy,p.pw,p.ph,'',col);
+    if(r.qty>=2){var bx=ox+p.pw-4,by=oy-6;out+='<rect class="badge" style="--c:'+col+'" x="'+(bx-12)+'" y="'+by+'" width="26" height="15" rx="7"/><text class="badget" x="'+(bx+1)+'" y="'+(by+11)+'" text-anchor="middle">×'+(+r.qty)+'</text>'}
+    var cx=p.x+p.cw/2,ty=oy+p.ph+22;
+    out+='<text class="vt" x="'+cx+'" y="'+ty+'" text-anchor="middle">'+esc(trunc(r.name,18))+'</text>'
+      +'<text class="vs" x="'+cx+'" y="'+(ty+13)+'" text-anchor="middle">'+esc(trunc(dimText(r),22))+'</text>'
+      +'<text class="vs" x="'+cx+'" y="'+(ty+26)+'" text-anchor="middle">'+fmt(p.it.m)+' m</text>';
+  });
+  out+='<line x1="12" y1="'+(res.H-16)+'" x2="'+(12+g)+'" y2="'+(res.H-16)+'" stroke="var(--ink)" stroke-width="2"/><text class="vs" x="'+(18+g)+'" y="'+(res.H-12)+'">'+(S.unit==='in'?'4 in':'10 cm')+' grid</text>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+res.H+'" viewBox="0 0 '+W+' '+res.H+'" role="img" aria-label="Pattern pieces drawn to scale">'+out+'</svg>';
+}
+function roleOf(r){
+  if(r.role)return r.role;
+  var n=r.name.toLowerCase();
+  if(/sleeve/.test(n))return 'sleeve';
+  if(/front/.test(n)&&!/band/.test(n))return 'front';
+  if(/(^|\s)back/.test(n))return 'back';
+  if(/body|torso/.test(n))return 'body';
+  return '';
+}
+function drawAssembled(W){
+  var rows=LAST.rows,body=null,sleeve=null,front=false,gB=0,gS=0;
+  rows.forEach(function(x){var ro=roleOf(x.r);
+    if((ro==='body'||ro==='back')&&!body&&x.r.shape==='rect'){body=x.r;gB=x.g}
+    if(ro==='sleeve'&&!sleeve){sleeve=x.r;gS=x.g}
+    if(ro==='front')front=true});
+  if(!body)return null;
+  var bw=+body.d[0],bh=+body.d[1];if(!(bw>0&&bh>0))return null;
+  var th=24*Math.PI/180,sn=Math.sin(th),cs=Math.cos(th),polys=[],pts=[[-bw/2,0],[bw/2,0],[bw/2,bh],[-bw/2,bh]];
+  if(sleeve){
+    var t,c,L;
+    if(sleeve.shape==='trap'){t=(+sleeve.d[0])/2;c=(+sleeve.d[1])/2;L=+sleeve.d[2]}else{t=c=(+sleeve.d[0])/2;L=+sleeve.d[1]}
+    if(t>0&&c>0&&L>0){
+      [-1,1].forEach(function(sd){
+        var M=[sd*bw/2,t*.55],u=[sd*sn,cs],n=[-sd*cs,sn];
+        var P1=[M[0]-n[0]*t/2,M[1]-n[1]*t/2],P2=[M[0]+n[0]*t/2,M[1]+n[1]*t/2],E=[M[0]+u[0]*L,M[1]+u[1]*L];
+        var Q1=[E[0]-n[0]*c/2,E[1]-n[1]*c/2],Q2=[E[0]+n[0]*c/2,E[1]+n[1]*c/2];
+        polys.push([P1,P2,Q2,Q1]);pts=pts.concat([P1,P2,Q1,Q2]);
+      });
+    }
+  }
+  var minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;pts.forEach(function(p){minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1])});
+  var padx=20,top=18,bot=44,bwid=maxx-minx,bhei=maxy-miny;
+  var s=Math.min((W-2*padx)/bwid,380/bhei),H=Math.round(bhei*s+top+bot),ox=W/2-(minx+maxx)/2*s;
+  var X=function(v){return ox+v*s},Y=function(v){return top+(v-miny)*s},out='';
+  polys.forEach(function(pg){out+='<polygon class="piece" style="--c:'+gcol(gS)+'" points="'+pg.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')+'"/>'});
+  out+='<rect class="piece" style="--c:'+gcol(gB)+'" x="'+X(-bw/2)+'" y="'+Y(0)+'" width="'+bw*s+'" height="'+bh*s+'" rx="3"/>';
+  var nw=19,nd=front?13:7;
+  if(front){out+='<polyline class="seam" style="--c:var(--ink)" points="'+X(-nw/2)+','+Y(0)+' '+X(0)+','+Y(nd)+' '+X(nw/2)+','+Y(0)+'"/><line class="seam" style="--c:var(--ink)" x1="'+X(0)+'" y1="'+Y(nd)+'" x2="'+X(0)+'" y2="'+Y(bh)+'"/>'}
+  else{out+='<path class="seam" style="--c:var(--ink)" d="M'+X(-nw/2)+' '+Y(0)+' Q'+X(0)+' '+Y(nd*2)+' '+X(nw/2)+' '+Y(0)+'"/>'}
+  var U=S.unit==='in'?2.54:1,u=S.unit==='in'?'in':'cm',r1=function(v){return Math.round(v/U*10)/10};
+  out+='<text class="vt" x="'+X(0)+'" y="'+(Y(bh)+16)+'" text-anchor="middle">'+r1(bw)+' '+u+' wide × '+r1(bh)+' '+u+' long'+(front?' (back piece)':'')+'</text>';
+  if(polys.length){var L2=polys[1][2],L1=polys[1][3];out+='<text class="vs" x="'+X((L1[0]+L2[0])/2)+'" y="'+(Y((L1[1]+L2[1])/2)+14)+'" text-anchor="middle">sleeve '+r1(sleeve.shape==='trap'?+sleeve.d[2]:+sleeve.d[1])+' '+u+'</text>'}
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Assembled front view of the garment">'+out+'</svg>';
+}
+var lastW=0;
+function drawViz(){
+  var el=$('#viz'),W=Math.max(280,Math.floor(el.clientWidth||el.parentNode.clientWidth||640)-2);lastW=el.clientWidth;
+  var svg=null,note='';
+  if(S.view==='assembled'){
+    svg=drawAssembled(W);
+    if(svg)note='Flat front view built from your body and sleeve sizes. Sleeves are drawn at half their circumference.';
+    else{note='The assembled view needs a body piece and a sleeve. Load the pullover, cardigan or vest template.';svg=drawPieces(W)}
+  }else{svg=drawPieces(W);note=svg?'Every part is drawn to scale. Stacked outlines mean more than one of the same piece.':''}
+  el.innerHTML=svg||'<div class="empty">Add a part to see it drawn here.</div>';
+  $('#vizNote').textContent=note;
+  $('#legend').innerHTML=LAST.groups.map(function(g){return '<span><i style="--gc:'+gcol(g.idx)+'"></i>'+esc(groupName(g))+'</span>'}).join('');
+}
+
+/* ---------------- ideas ---------------- */
+function renderIdeasControls(){
+  var I=S.ideas;
+  $('#ideaW').innerHTML=opts(WEIGHTS,I.weight,function(x){return x.k},function(x){return x.label});
+  $('#ideaF').innerHTML=opts(FIBERS,I.fiber,function(x){return x.k},function(x){return x.label});
+  $('#ideaSize').innerHTML=opts(SIZE_KEYS,I.size,function(k){return k},function(k){return SIZES[k].label});
+  $('#ideaAmt').value=I.amount;$('#ideaUnit').value=I.unit;$('#ideaCat').value=I.cat;$('#ideaOnly').checked=I.only;
+}
+function dimsOf(t,z){var p=t.build(z).filter(function(x){return x.m})[0];if(!p)return '';return dimText({shape:p.s,d:p.d.map(function(v){return v*uf(p.s)})})}
+function renderIdeas(){
+  var I=S.ideas,f=FIB[I.fiber]||FIB.acrylic,craft=S.craft,z=SIZES[I.size];
+  var avail=I.unit==='m'?I.amount:I.unit==='yd'?I.amount/1.09361:I.amount*M100G[I.weight]*f.m/100;
+  $('#ideaSum').textContent='You have about '+fmt(avail)+' m ('+fmt(avail*1.09361)+' yd, '+fmt(avail/(M100G[I.weight]*f.m/100))+' g) of '+WEIGHTS[I.weight].short.toLowerCase()+' '+f.label.toLowerCase()+'. Needs include 10% spare.';
+  var list=[];
+  T.forEach(function(t){
+    if(I.cat!=='all'&&t.cat!==I.cat)return;
+    var cands=t.st[craft].map(function(k){return {k:k,need:needFor(t,z,k,I.weight,craft)}});
+    var pick=null;cands.forEach(function(c){if(!pick&&c.need<=avail)pick=c});
+    var fits=!!pick;if(!pick){pick=cands.slice().sort(function(a,b){return a.need-b.need})[0]}
+    list.push({t:t,cands:cands,pick:pick,fits:fits,spare:(avail-pick.need)/pick.need,short:pick.need-avail});
+  });
+  var shown=list.filter(function(x){return !I.only||x.fits});
+  shown.sort(function(a,b){if(a.fits!==b.fits)return a.fits?-1:1;return a.fits?b.pick.need-a.pick.need:a.short-b.short});
+  if(!shown.length){$('#ideaList').innerHTML='<div class="card empty" style="grid-column:1/-1">Nothing fits that amount yet. Try more yarn, or untick “Only what fits” to see what you are closest to.</div>';return}
+  var lbl={};stList(craft).forEach(function(s){lbl[s.k]=s.label});
+  $('#ideaList').innerHTML=shown.map(function(x){
+    var t=x.t,pk=x.pick,hook=recTool(craft,I.weight,pk.k),tight=x.fits&&x.spare<.08;
+    var pill=x.fits?(tight?'<span class="pill warn">Tight: '+Math.round(x.spare*100)+'% spare</span>':'<span class="pill good">Fits · '+Math.round(x.spare*100)+'% spare</span>'):'<span class="pill warn">Needs '+fmt(x.short)+' m more</span>';
+    return '<article class="idea"><div class="head"><div><h3>'+esc(t.name)+'</h3><p class="sub">'+esc(t.desc)+'</p></div>'+pill+'</div>'
+     +'<div class="need">'+fmt(pk.need)+' m <span class="alt">≈ '+fmt(pk.need*1.09361)+' yd</span></div>'
+     +'<p><b>'+esc(lbl[pk.k])+'</b> with a '+esc(toolLabel(hook,craft))+(craft==='knit'?' needle':' hook')+'</p>'
+     +'<p class="fine">'+(t.sized?esc(SIZES[I.size].label)+', chest about '+SIZES[I.size].chest+' cm':esc(dimsOf(t,z)))+'</p>'
+     +'<div class="chips" aria-label="Yarn needed with other stitches">'+x.cands.filter(function(c){return c.k!==pk.k}).map(function(c){return '<span class="chip">'+esc(lbl[c.k])+': '+fmt(c.need)+' m</span>'}).join('')+'</div>'
+     +'<div><button type="button" class="btn" data-open="'+t.id+'" data-st="'+pk.k+'">Open in calculator</button></div></article>';
+  }).join('');
+}
+
+/* ---------------- saved ---------------- */
+function renderSaved(){
+  var el=$('#savedList');
+  if(!lsOK){el.innerHTML='<div class="empty">Saving is not available in this browser view. You can still copy a summary from the calculator.</div>';return}
+  var a=readSaved();
+  if(!a.length){el.innerHTML='<div class="empty">Nothing saved yet. Use “Save project” on the calculator tab.</div>';return}
+  el.innerHTML=a.map(function(p){
+    var tmp={craft:p.state&&p.state.craft==='knit'?'knit':'crochet',waste:+(p.state&&p.state.waste)||0,tension:+(p.state&&p.state.tension)||1,balls:{},
+      rows:((p.state&&p.state.rows)||[]).map(function(r){return cleanRow(r,p.state.craft==='knit'?'knit':'crochet')}).filter(Boolean)};
+    var c=compute(tmp);
+    return '<div class="saved"><div><h3>'+esc(p.name)+'</h3><p class="sub">'+(tmp.craft==='knit'?'Knitting':'Crochet')+' · '+tmp.rows.length+' parts · about '+fmt(c.grand)+' m · saved '+esc(new Date(p.savedAt).toLocaleDateString())+'</p></div>'
+     +'<div class="acts"><button type="button" class="btn" data-sopen="'+esc(p.id)+'">Open</button><button type="button" class="btn danger" data-sdel="'+esc(p.id)+'">Delete</button></div></div>';
+  }).join('');
+}
+
+/* ---------------- toast & clipboard ---------------- */
+var toastT=null;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2600)}
+function copyText(text){
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);return ok}
+  if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallback()})}
+  return Promise.resolve(fallback());
+}
+function summaryText(){
+  var c=LAST||compute(),l={};stList(S.craft).forEach(function(s){l[s.k]=s.label});
+  var t=['Purrchet · '+S.name+' ('+(S.craft==='knit'?'knitting':'crochet')+')','','Yarn needed (incl. '+S.waste+'% spare):'];
+  c.groups.forEach(function(g){t.push('- '+groupName(g)+': '+fmt(g.total)+' m ('+fmt(g.total*1.09361)+' yd, about '+fmt(g.grams)+' g, '+g.balls+' × '+g.ballG+' g skeins)')});
+  t.push('','Parts:');
+  c.rows.forEach(function(x){var r=x.r;t.push('- '+r.name+(r.qty>1?' ×'+r.qty:'')+' · '+SHAPES[r.shape].label+' '+dimText(r)+' · '+l[r.stitch]+' · '+WEIGHTS[r.weight].short+' '+(FIB[r.fiber]||FIB.acrylic).label+' · '+r.hook+' mm · '+fmt(x.m)+' m')});
+  return t.join('\n');
+}
+
+/* ---------------- describe / divide into shapes ---------------- */
+var sampleFn=null,sampleReady=false;
+function setStatus(t){$('#askMsg').textContent=t;$('#askSpin').hidden=(t!=='Thinking…')}
+function buildPrompt(text){
+  var keys=stList(S.craft).map(function(s){return s.k+' ('+s.label+')'}).join(', ');
+  return 'You help crocheters and knitters estimate how much yarn a project needs by breaking it into simple pieces.\n'
+   +'Craft: '+(S.craft==='knit'?'knitting':'crochet')+'.\nProject description: """'+text.slice(0,300)+'"""\n\n'
+   +'Reply with only one JSON object and no other text:\n{"name": string, "parts": [{"name": string, "shape": string, "dims": number[], "qty": number, "stitch": string}]}\n\n'
+   +'Rules:\n- shape is one of: rect (dims [width, height]), square ([side]), circle ([diameter]), tri ([base, height]), trap ([top width, bottom width, height]), tube ([distance around, length]), hex ([side]), sphere ([diameter]).\n'
+   +'- All dims are in centimetres and describe the finished piece laid flat (a tube is measured around and along).\n'
+   +'- A sleeve is a trap: top = upper arm circumference, bottom = cuff circumference, height = sleeve length.\n'
+   +'- Give ribbing, borders, bands and other different stitches their own parts.\n- qty is the number of identical pieces.\n'
+   +'- stitch must be one of these keys: '+keys+'. Write only the key.\n- At most 14 parts. Use realistic adult sizes unless the description says otherwise.';
+}
+function validateAI(o){
+  var arr=Array.isArray(o)?o:(o&&Array.isArray(o.parts)?o.parts:null);if(!arr||!arr.length)return null;
+  var keys=stList(S.craft).map(function(s){return s.k}),rows=[];
+  arr.slice(0,16).forEach(function(p){
+    if(!p||typeof p!=='object')return;
+    var shape=SHAPES[p.shape]&&p.shape!=='custom'?p.shape:null;if(!shape)return;
+    var need=SHAPES[shape].f.length,d=Array.isArray(p.dims)?p.dims.map(Number):[];
+    for(var i=0;i<need;i++)if(!(d[i]>0&&d[i]<=600))return;
+    rows.push({name:String(p.name||'Part').slice(0,40),shape:shape,d:[d[0],d[1]||0,d[2]||0],qty:clamp(Math.round(+p.qty||1),1,300),stitch:keys.indexOf(p.stitch)>=0?p.stitch:mainStitch()});
+  });
+  return rows.length?{name:(o&&typeof o.name==='string')?o.name.slice(0,60):null,rows:rows}:null;
+}
+function localParse(text){
+  var t=text.toLowerCase(),id=null;
+  var K=[['baby blanket|cot blanket|crib blanket|pram blanket','babyblanket'],['granny','granny'],['cardigan|cardi','cardigan'],['pullover|sweater|jumper|jersey','pullover'],['vest|waistcoat|gilet','vest'],
+   ['beanie|hat|cap|bonnet','beanie'],['scarf','scarf'],['cowl|snood|neck warmer','cowl'],['headband|ear warmer|earwarmer','headband'],['mitt|glove','mitts'],['sock','socks'],
+   ['dishcloth|washcloth|dish cloth|face cloth','dishcloth'],['coaster','coasters'],['blanket|throw|afghan','throw'],['cushion|pillow','cushion'],['tote|bag|purse','tote'],
+   ['shawl|wrap|triangle','shawl'],['amigurumi|teddy|bear|plush|toy','bear']];
+  for(var i=0;i<K.length;i++){if(new RegExp('\\b('+K[i][0]+')').test(t)){id=K[i][1];break}}
+  if(!id)return null;
+  var size='m';
+  if(/baby|infant|newborn|toddler/.test(t))size='baby';else if(/child|kid|boy|girl/.test(t))size='child';
+  else if(/\b(xxl|2xl)\b/.test(t))size='xxl';else if(/\b(xl|x-large|extra large)\b/.test(t))size='xl';else if(/\b(xs|extra small)\b/.test(t))size='xs';
+  else if(/\b(small|s)\b/.test(t))size='s';else if(/\b(large|l)\b/.test(t))size='l';
+  var dims=null,mm=t.match(/(\d+(?:\.\d+)?)\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)\s*(cm|in|inch|inches|")?/);
+  if(mm&&TPL[id].main){var f=(mm[3]&&mm[3]!=='cm')||(!mm[3]&&S.unit==='in')?2.54:1;dims=[+mm[1]*f,+mm[2]*f]}
+  var craft=/\bknit/.test(t)?'knit':(/\bcroch/.test(t)?'crochet':null);
+  return {id:id,size:size,dims:dims,craft:craft};
+}
+async function divide(){
+  var text=$('#prompt').value.trim();
+  if(!text){setStatus('Describe what you want to make, for example “cardigan, women’s large” or “baby blanket 80 x 100 cm”.');return}
+  var btn=$('#btnAsk');btn.disabled=true;setStatus('Thinking…');
+  var done=false,usedAI=false;
+  try{if(!sampleReady){sampleReady=true;sampleFn=(window.claude&&window.claude.use)?await window.claude.use('sample'):null}}catch(e){sampleFn=null}
+  if(sampleFn&&sampleFn.json){
+    try{
+      var out=await sampleFn.json(buildPrompt(text),{modelTier:'quick'});
+      var v=validateAI(out);
+      if(v){
+        S.rows=v.rows.map(function(p){return mkRow(p)});S.tpl=null;S.balls={};S.example=false;
+        if(v.name)S.name=v.name;
+        done=usedAI=true;setStatus('Claude split this into '+v.rows.length+' parts. Check the sizes below and adjust anything.');
+      }
+    }catch(e){
+      var c=e&&e.code;
+      if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'||c==='capability_removed')sampleFn=null;
+      if(c==='cancelled'){btn.disabled=false;setStatus('');return}
+    }
+  }
+  if(!done){
+    var p=localParse(text);
+    if(p){
+      if(p.craft&&p.craft!==S.craft)setCraft(p.craft,true);
+      loadTemplate(p.id,p.size,{dims:p.dims});S.startTpl=p.id;S.startSize=p.size;
+      setStatus('Used the built-in '+TPL[p.id].name.toLowerCase()+(TPL[p.id].sized?' template ('+SIZES[p.size].label+')':' template')+'. Adjust the sizes below to match your plan.');
+      done=true;
+    }else setStatus('I could not tell what that is. Pick a template below or add parts yourself.');
+  }
+  btn.disabled=false;
+  if(done){renderStart();renderChrome();renderRows();refresh();setTimeout(function(){if(cur==='make')goto('yarn')},1100)}
+}
+
+/* ---------------- actions ---------------- */
+function setCraft(c,quiet){
+  if(c===S.craft)return;var from=S.craft;
+  S.rows.forEach(function(r){r.stitch=eqStitch(from,c,r.stitch)});
+  S.craft=c;S.def.hook=recTool(c,S.def.weight);
+  if(!quiet){renderChrome();renderRows();refresh();if(cur==='ideas')renderIdeas()}
+}
+function wire(){
+  $$('[data-craft]').forEach(function(b){b.addEventListener('click',function(){setCraft(b.dataset.craft)})});
+  $$('[data-unit]').forEach(function(b){b.addEventListener('click',function(){S.unit=b.dataset.unit;renderChrome();renderRows();refresh()})});
+  $$('[data-view]').forEach(function(b){b.addEventListener('click',function(){S.view=b.dataset.view;renderChrome();drawViz()})});
+    $('#exClose').addEventListener('click',function(){S.example=false;$('#exNote').hidden=true});
+  $('#btnAsk').addEventListener('click',divide);
+  $('#prompt').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();divide()}});
+  $('#tplSel').addEventListener('change',function(){S.startTpl=this.value;syncSizeSel()});
+  $('#sizeSel').addEventListener('change',function(){S.startSize=this.value});
+  $('#btnTpl').addEventListener('click',function(){
+    var id=$('#tplSel').value;loadTemplate(id,$('#sizeSel').value);renderChrome();renderRows();refresh();setStatus('Loaded '+S.name+'.');goto('yarn');
+  });
+  $('#btnClear').addEventListener('click',function(){S.rows=[];S.tpl=null;S.balls={};S.example=false;S.name='My project';renderChrome();renderRows();refresh();setStatus('');goto('yarn')});
+  $('#pName').addEventListener('input',function(){S.name=this.value.slice(0,60);save()});
+  $('#pWaste').addEventListener('input',function(){S.waste=clamp(+this.value||0,0,50);refresh()});
+  $('#pTension').addEventListener('change',function(){S.tension=+this.value;refresh()});
+  $('#dWeight').addEventListener('change',function(){S.def.weight=+this.value;S.def.hook=recTool(S.craft,S.def.weight);$('#dHook').innerHTML=toolOpts(S.def.hook);save()});
+  $('#dFiber').addEventListener('change',function(){S.def.fiber=this.value;save()});
+  $('#dHook').addEventListener('change',function(){S.def.hook=+this.value;save()});
+  $('#btnApply').addEventListener('click',function(){
+    S.rows.forEach(function(r){r.weight=S.def.weight;r.fiber=S.def.fiber;r.hook=(S.craft==='crochet'&&r.stitch==='ami')?recTool('crochet',r.weight,'ami'):S.def.hook});
+    S.balls={};renderRows();refresh();toast('Defaults applied to all parts');
+  });
+  $('#btnAdd').addEventListener('click',function(){
+    var r=mkRow({name:'Part '+(S.rows.length+1),shape:'rect',d:[30,30,0],useDef:true});S.rows.push(r);S.example=false;
+    if(S.rows.length===1)renderRows();else $('#rows').insertAdjacentHTML('beforeend',rowHTML(r));
+    $('#exNote').hidden=true;refresh();var n=document.getElementById(r.id+'-name');if(n){n.focus();n.select()}
+  });
+  var rowsEl=$('#rows');
+  rowsEl.addEventListener('input',function(e){
+    var t=e.target,f=t.dataset&&t.dataset.f;if(!f||t.tagName==='SELECT')return;
+    var el=t.closest('.row'),r=el&&findRow(el.dataset.id);if(!r)return;
+    if(f==='name')r.name=t.value;
+    else if(f==='qty')r.qty=Math.max(0,Math.floor(+t.value||0));
+    else if(f.charAt(0)==='d')r.d[+f.charAt(1)]=Math.max(0,(+t.value||0)*uf(r.shape));
+    S.example=false;$('#exNote').hidden=true;refresh();
+  });
+  rowsEl.addEventListener('change',function(e){
+    var t=e.target,f=t.dataset&&t.dataset.f;if(!f||t.tagName!=='SELECT')return;
+    var el=t.closest('.row'),r=el&&findRow(el.dataset.id);if(!r)return;
+    S.example=false;$('#exNote').hidden=true;
+    if(f==='shape'){
+      var def=SHAPES[t.value].def;r.shape=t.value;
+      for(var i=0;i<3;i++)if(!(r.d[i]>0)&&i<SHAPES[r.shape].f.length)r.d[i]=def[i];
+      el.outerHTML=rowHTML(r);refresh();return;
+    }
+    if(f==='stitch'){r.stitch=t.value;if(S.craft==='crochet'&&t.value==='ami'){r.hook=recTool('crochet',r.weight,'ami');el.querySelector('[data-f="hook"]').value=String(r.hook)}}
+    else if(f==='weight'){r.weight=+t.value;r.hook=recTool(S.craft,r.weight,r.stitch);el.querySelector('[data-f="hook"]').value=String(r.hook)}
+    else if(f==='fiber')r.fiber=t.value;
+    else if(f==='hook')r.hook=+t.value;
+    var h=hintFor(r),hel=el.querySelector('[data-hint]');hel.textContent=h.t;hel.classList.toggle('warn',h.w);
+    refresh();
+  });
+  rowsEl.addEventListener('click',function(e){
+    var b=e.target.closest('.del');if(!b)return;var el=b.closest('.row');
+    S.rows=S.rows.filter(function(r){return r.id!==el.dataset.id});S.example=false;$('#exNote').hidden=true;
+    if(!S.rows.length)renderRows();else el.remove();refresh();
+  });
+  $('#totals').addEventListener('input',function(e){
+    var t=e.target;if(!t.classList.contains('gball'))return;
+    var v=+t.value;if(!(v>0))return;S.balls[t.dataset.key]=clamp(v,10,2000);updateSkein(t.dataset.key);save();
+  });
+  $('#btnCopy').addEventListener('click',function(){copyText(summaryText()).then(function(ok){toast(ok?'Summary copied':'Could not copy. Select the totals and copy by hand.')})});
+  $('#btnSave').addEventListener('click',function(){
+    if(!lsOK){toast('Saving is not available in this browser view');return}
+    var a=readSaved().filter(function(p){return p.name!==S.name});
+    a.unshift({id:uid(),name:S.name||'My project',savedAt:Date.now(),state:JSON.parse(JSON.stringify(snapshot()))});
+    toast(writeSaved(a.slice(0,40))?'Saved “'+S.name+'”':'Could not save in this browser');
+  });
+  /* ideas */
+  var I=function(){return S.ideas};
+  $('#ideaW').addEventListener('change',function(){I().weight=+this.value;save();renderIdeas()});
+  $('#ideaF').addEventListener('change',function(){I().fiber=this.value;save();renderIdeas()});
+  $('#ideaAmt').addEventListener('input',function(){var v=+this.value;if(v>0){I().amount=v;save();renderIdeas()}});
+  $('#ideaUnit').addEventListener('change',function(){I().unit=this.value;save();renderIdeas()});
+  $('#ideaSize').addEventListener('change',function(){I().size=this.value;save();renderIdeas()});
+  $('#ideaCat').addEventListener('change',function(){I().cat=this.value;save();renderIdeas()});
+  $('#ideaOnly').addEventListener('change',function(){I().only=this.checked;save();renderIdeas()});
+  $('#ideaList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-open]');if(!b)return;
+    var id=b.dataset.open;S.startTpl=id;S.startSize=S.ideas.size;
+    loadTemplate(id,S.ideas.size,{main:b.dataset.st,weight:S.ideas.weight,fiber:S.ideas.fiber});
+    renderStart();renderChrome();renderRows();goto('parts');toast('Opened '+S.name);
+  });
+  /* saved */
+  var pend=null,pendT=null;
+  $('#savedList').addEventListener('click',function(e){
+    var o=e.target.closest('[data-sopen]'),d=e.target.closest('[data-sdel]');
+    if(o){var p=readSaved().filter(function(x){return x.id===o.dataset.sopen})[0];if(p&&applyState(p.state)){S.example=false;renderStart();renderChrome();renderRows();goto('result');toast('Opened “'+S.name+'”')}return}
+    if(d){
+      if(pend===d.dataset.sdel){writeSaved(readSaved().filter(function(x){return x.id!==pend}));pend=null;renderSaved();toast('Deleted');return}
+      pend=d.dataset.sdel;d.textContent='Tap again to delete';clearTimeout(pendT);pendT=setTimeout(function(){pend=null;renderSaved()},3000);
+    }
+  });
+  if(window.ResizeObserver){new ResizeObserver(function(){var w=$('#viz').clientWidth;if(w&&Math.abs(w-lastW)>2&&LAST&&cur==='result')drawViz()}).observe($('#viz'))}
+}
+
+/* ---------------- slides, cats and cute extras ---------------- */
+var ORDER=['craft','make','yarn','parts','result'],SLIDE_NAMES=ORDER.concat(['ideas','saved']);
+var REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function goto(n){if(location.hash!=='#'+n)location.hash='#'+n;route()}
+function route(){
+  var h=(location.hash||'').replace('#','');if(SLIDE_NAMES.indexOf(h)<0)h='craft';
+  if(h===cur)return;
+  var prev=cur,dir=1;
+  if(prev){var a=ORDER.indexOf(prev),b=ORDER.indexOf(h);dir=(a>=0&&b>=0)?(b>a?1:-1):(h==='craft'?-1:1)}
+  cur=h;
+  $$('.slide').forEach(function(s){
+    var on=s.dataset.slide===h;s.hidden=!on;s.classList.remove('in-fwd','in-back');
+    if(on&&prev){void s.offsetWidth;s.classList.add(dir>0?'in-fwd':'in-back')}
+  });
+  var idx=ORDER.indexOf(h);$('#steps').hidden=idx<0;
+  $$('#steps li').forEach(function(li,i){
+    li.classList.toggle('done',i<idx);li.classList.toggle('now',i===idx);
+    var b=li.querySelector('button');if(i===idx)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  });
+  if(h==='craft')renderContinue();
+  if(h==='ideas'){renderIdeasControls();renderIdeas()}
+  if(h==='saved')renderSaved();
+  if(h==='yarn')renderYarnPreview();
+  if(h==='parts'||h==='result')refresh();
+  if(h==='result')countUp();
+  if(prev){var t=document.querySelector('.slide:not([hidden]) .slide-title');if(t)t.focus({preventScroll:true});window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'})}
+}
+function renderContinue(){
+  var b=$('#btnContinue'),has=S.rows.length&&!S.example;b.hidden=!has;
+  if(has)b.textContent='Continue “'+trunc(S.name,28)+'”';
+}
+function renderYarnPreview(){
+  var w=S.def.weight,f=FIB[S.def.fiber]||FIB.acrylic,rg=toolRange(S.craft,w);
+  var cols=['#F9B8CF','#F28DB2','#C9A7EE','#8FC9E8','#F5B88A','#86D1B5','#E96A9C'],c=cols[w],th=2+w*2.2;
+  $('#yarnPrev').innerHTML='<svg viewBox="0 0 230 90" aria-hidden="true"><use href="#ball" x="4" y="6" width="78" height="78" style="color:'+c+'"/>'
+    +'<path d="M92 46C118 14 150 78 222 40" fill="none" stroke="'+c+'" stroke-width="'+th+'" stroke-linecap="round"/></svg>'
+    +'<p class="pv-title">'+WEIGHTS[w].label+'</p><p class="sub">'+f.label+'. Usual '+(S.craft==='knit'?'needle':'hook')+' size '+rg[0]+'–'+rg[1]+' mm. About '+fmt(M100G[w]*f.m)+' m in a 100 g skein.</p>';
+}
+function burst(x,y){
+  if(REDUCED)return;
+  var cols=['#F28DB2','#D6457F','#C9A7EE','#F9B8CF'];
+  for(var i=0;i<7;i++){
+    var s=document.createElement('span');s.className='heart';s.style.left=x+'px';s.style.top=y+'px';
+    s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--dy',(-50-Math.random()*70)+'px');
+    s.style.setProperty('--r',(Math.random()*60-30)+'deg');s.style.color=cols[i%4];
+    s.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#heart"/></svg>';
+    document.body.appendChild(s);setTimeout((function(el){return function(){el.remove()}})(s),950);
+  }
+}
+function countUp(){
+  if(REDUCED||!LAST)return;
+  $$('#totals .gcard').forEach(function(card){
+    var g=LAST.groups.filter(function(x){return x.key===card.dataset.key})[0],el=card.querySelector('[data-t]');if(!g||!el)return;
+    var t0=null,end=fmt(g.total);
+    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/700),e=1-Math.pow(1-p,3);
+      if(p<1&&cur==='result'){el.textContent=nf.format(Math.round(g.total*e));requestAnimationFrame(step)}else el.textContent=end}
+    requestAnimationFrame(step);
+  });
+}
+
+/* cats: original cartoon cats with captions */
+function catSVG(mood,fur,acc){
+  var o='#6B4258',pk='#FFB3CB',st='stroke="'+o+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',F='fill="'+fur+'"';
+  var eyes={
+    happy:'<path d="M52 76q8-11 16 0M92 76q8-11 16 0" fill="none" '+st+'/>',
+    sleepy:'<path d="M52 74q8 8 16 0M92 74q8 8 16 0" fill="none" '+st+'/><text x="118" y="34" font-size="17" font-weight="700" fill="'+o+'" font-family="Fredoka,sans-serif">z</text><text x="132" y="20" font-size="12" font-weight="700" fill="'+o+'" font-family="Fredoka,sans-serif">z</text>',
+    smug:'<ellipse cx="60" cy="76" rx="9" ry="7" fill="#fff" '+st+'/><ellipse cx="100" cy="76" rx="9" ry="7" fill="#fff" '+st+'/><circle cx="62" cy="79" r="3" fill="'+o+'"/><circle cx="98" cy="79" r="3" fill="'+o+'"/><path d="M50 72h20M90 72h20" '+st+'/>',
+    shock:'<circle cx="60" cy="76" r="10" fill="#fff" '+st+'/><circle cx="100" cy="76" r="10" fill="#fff" '+st+'/><circle cx="60" cy="76" r="3.5" fill="'+o+'"/><circle cx="100" cy="76" r="3.5" fill="'+o+'"/>',
+    derp:'<circle cx="60" cy="76" r="9" fill="#fff" '+st+'/><circle cx="100" cy="76" r="9" fill="#fff" '+st+'/><circle cx="57" cy="73" r="3.5" fill="'+o+'"/><circle cx="104" cy="80" r="3.5" fill="'+o+'"/>'
+  };
+  var mouth='<path d="M80 92q-5 8-12 4M80 92q5 8 12 4" fill="none" '+st+'/>';
+  if(mood==='shock')mouth='<ellipse cx="80" cy="99" rx="4.5" ry="6" fill="#8A3F5E" stroke="'+o+'" stroke-width="2"/>';
+  if(mood==='derp')mouth+='<path d="M77 98q3 10 8 0z" fill="#FF8FB1" stroke="'+o+'" stroke-width="2" stroke-linejoin="round"/>';
+  var accs={
+    none:'',
+    yarn:'<use href="#ball" x="100" y="116" width="40" height="40" style="color:#F28DB2"/><path d="M104 148C92 156 78 154 68 146" fill="none" stroke="#F28DB2" stroke-width="3" stroke-linecap="round"/>',
+    tangle:'<use href="#ball" x="100" y="116" width="40" height="40" style="color:#8A63D2"/><path d="M40 112C70 140 110 126 128 100M52 134C80 118 100 130 112 142" fill="none" stroke="#8A63D2" stroke-width="3" stroke-linecap="round"/>',
+    hook:'<use href="#hook" x="108" y="96" width="60" height="11" transform="rotate(-60 138 101)" style="color:#A98BD9"/>',
+    scarf:'<path d="M46 108q34 16 68 0l-2 14q-32 14-64 0z" fill="#F28DB2" '+st+'/><path d="M100 120l8 26 15-4-6-24z" fill="#F28DB2" '+st+'/><path d="M104 130l13-3M106 138l13-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    needles:'<g '+st+'><line x1="108" y1="6" x2="62" y2="50"/><line x1="52" y1="6" x2="98" y2="50"/></g><circle cx="108" cy="6" r="5" fill="#8A63D2"/><circle cx="52" cy="6" r="5" fill="#F28DB2"/>'
+  };
+  return '<svg viewBox="0 0 160 158" role="img" aria-label="Doodle of a cat"><g filter="url(#wobble)">'
+   +'<path d="M122 134q28 0 26-28" fill="none" stroke="'+o+'" stroke-width="12" stroke-linecap="round"/><path d="M122 134q28 0 26-28" fill="none" stroke="'+fur+'" stroke-width="6" stroke-linecap="round"/>'
+   +'<ellipse cx="80" cy="128" rx="44" ry="24" '+F+' '+st+'/>'
+   +'<path d="M36 62L38 18L72 44Z" '+F+' '+st+'/><path d="M124 62L122 18L88 44Z" '+F+' '+st+'/>'
+   +'<path d="M43 52L44 29L61 43Z" fill="'+pk+'"/><path d="M117 52L116 29L99 43Z" fill="'+pk+'"/>'
+   +'<ellipse cx="80" cy="80" rx="54" ry="44" '+F+' '+st+'/>'
+   +'<ellipse cx="44" cy="92" rx="9" ry="6" fill="#FFA6C1" opacity=".65"/><ellipse cx="116" cy="92" rx="9" ry="6" fill="#FFA6C1" opacity=".65"/>'
+   +eyes[mood]+'<path d="M75 86h10l-5 6z" fill="#FF8FB1" stroke="'+o+'" stroke-width="2" stroke-linejoin="round"/>'+mouth
+   +'<path d="M30 86h-16M31 94l-15 6M130 86h16M129 94l15 6" fill="none" stroke="'+o+'" stroke-width="2" stroke-linecap="round"/>'
+   +'<ellipse cx="62" cy="144" rx="13" ry="8" '+F+' '+st+'/><ellipse cx="98" cy="144" rx="13" ry="8" '+F+' '+st+'/>'
+   +(accs[acc]||'')
+   +'<path d="M16 20l2.500 6 6 2.500-6 2.500-2.500 6-2.500-6-6-2.500 6-2.500z" fill="#FFD3E2" stroke="'+o+'" stroke-width="2" stroke-linejoin="round"/></g></svg>';
+}
+var MEME_HERO=[
+  {m:'happy',f:'#FFF1E3',a:'yarn',c:'just one more skein (it is never one)'},
+  {m:'sleepy',f:'#F1EAFB',a:'scarf',c:'crochet is just spicy untangling'},
+  {m:'smug',f:'#FFE2CC',a:'needles',c:'gauge swatch? never met her'},
+  {m:'shock',f:'#FFF9F3',a:'tangle',c:'i was told there would be no math'},
+  {m:'derp',f:'#FFF1E3',a:'hook',c:'it is not a stash. it is a collection'}];
+var MEME_IDEAS=[
+  {m:'happy',f:'#FFF9F3',a:'yarn',c:'you have yarn. i have opinions.'},
+  {m:'smug',f:'#FFE2CC',a:'scarf',c:'make the blanket. you know you want to.'},
+  {m:'shock',f:'#F1EAFB',a:'tangle',c:'that much yarn?? say less'}];
+var MEME_SAVED=[
+  {m:'sleepy',f:'#F1EAFB',a:'yarn',c:'nothing saved yet. nap time.'},
+  {m:'happy',f:'#FFF1E3',a:'hook',c:'future you will love this folder'}];
+var MEME_RESULT=[
+  {m:'smug',f:'#FFE2CC',a:'none',c:'that is a snack of yarn. easy.'},
+  {m:'happy',f:'#FFF1E3',a:'hook',c:'a very reasonable amount of yarn. i approve.'},
+  {m:'shock',f:'#FFF9F3',a:'yarn',c:'that is a lot of yarn. i will supervise.'},
+  {m:'sleepy',f:'#F1EAFB',a:'tangle',c:'yarn mountain. i will be napping on it.'}];
+function paintMeme(el){
+  var it=el._list[el._i%el._list.length];
+  el.querySelector('.meme-art').innerHTML=catSVG(it.m,it.f,it.a);
+  el.querySelector('figcaption').textContent=it.c;
+}
+function mountMeme(id,list,start){var el=$(id);if(!el)return;el._list=list;el._i=start||0;paintMeme(el)}
+function nextMeme(el){
+  el._i++;paintMeme(el);el.classList.remove('wiggle');void el.offsetWidth;el.classList.add('wiggle');
+}
+function updateResultMeme(){
+  var el=$('#meme-result');if(!el||!LAST)return;
+  var g=LAST.grand,b=g<300?0:g<900?1:g<1800?2:3;
+  if(el._b!==b){el._b=b;el._i=b;paintMeme(el)}
+}
+function wireCute(){
+  mountMeme('#meme-hero',MEME_HERO,0);mountMeme('#meme-ideas',MEME_IDEAS,0);
+  mountMeme('#meme-saved',MEME_SAVED,0);mountMeme('#meme-result',MEME_RESULT,1);
+  document.addEventListener('click',function(e){
+    var g=e.target.closest('[data-go]');if(g)goto(g.dataset.go);
+    var t=e.target.closest('.btn.primary,.craft-card,.meme');
+    if(t){var r=t.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)}
+    var m=e.target.closest('.meme');if(m)nextMeme(m);
+    if(e.target.closest('.craft-card'))setTimeout(function(){goto('make')},280);
+  });
+  document.addEventListener('keydown',function(e){
+    var m=e.target.closest&&e.target.closest('.meme');
+    if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nextMeme(m)}
+  });
+  $('#btnContinue').addEventListener('click',function(){goto('parts')});
+  $('#dWeight').addEventListener('change',renderYarnPreview);
+  $('#dFiber').addEventListener('change',renderYarnPreview);
+  window.addEventListener('hashchange',route);
+}
+
+/* ---------------- PDF summary (made on the device, nothing is uploaded) ---------------- */
+function loadScriptOnce(src){
+  return new Promise(function(res,rej){
+    if(window.jspdf)return res();
+    var s=document.createElement('script');s.src=src;s.onload=function(){res()};s.onerror=function(){rej(new Error('load'))};
+    document.head.appendChild(s);
+  });
+}
+var PDF_MAP={'–':'-','—':'-','−':'-','≈':'about ','→':' to ','’':"'",'‘':"'",'“':'"','”':'"','…':'...'};
+function pdfText(t,fallback){
+  var out=String(t==null?'':t).replace(/[–—−≈→’‘“”…]/g,function(c){return PDF_MAP[c]}).replace(/[^\x20-\x7E¡-ÿ]/g,'').replace(/\s+/g,' ').trim();
+  return out||fallback||'';
+}
+function pdfRgb(hex){return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)]}
+var PDF_COLS=['#D9548A','#8460CC','#23907F','#D9792A','#3F83D4','#8F7E12'].map(pdfRgb);
+function loadLogo(){
+  return new Promise(function(res){
+    var im=new Image();
+    im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=192;c.getContext('2d').drawImage(im,0,0,192,192);res(c.toDataURL('image/png'))}catch(e){res(null)}};
+    im.onerror=function(){res(null)};im.src='icons/icon-192.png';
+  });
+}
+function svgToPng(svgStr){
+  return new Promise(function(resolve){
+    try{
+      var host=document.createElement('div');
+      host.style.cssText='position:absolute;left:-99999px;top:0;visibility:hidden';
+      host.innerHTML=svgStr;document.body.appendChild(host);
+      var svg=host.querySelector('svg');
+      var props=['fill','fill-opacity','stroke','stroke-width','stroke-dasharray','stroke-opacity','opacity','font-family','font-size','font-weight','text-anchor'];
+      Array.prototype.forEach.call(svg.querySelectorAll('*'),function(el){
+        var cs=getComputedStyle(el),st='';
+        props.forEach(function(p){var v=cs.getPropertyValue(p);if(v)st+=p+':'+v+';'});
+        el.setAttribute('style',st);
+      });
+      var w=+svg.getAttribute('width'),h=+svg.getAttribute('height');
+      var xml=new XMLSerializer().serializeToString(svg);host.remove();
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var c=document.createElement('canvas');c.width=w*2;c.height=h*2;
+          var g=c.getContext('2d');g.fillStyle='#FFF4F8';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+          resolve({data:c.toDataURL('image/png'),w:w,h:h});
+        }catch(e){resolve(null)}
+      };
+      img.onerror=function(){resolve(null)};
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+    }catch(e){resolve(null)}
+  });
+}
+function savePdf(doc,filename){
+  var C=window.Capacitor,P=C&&C.Plugins;
+  if(C&&C.isNativePlatform&&C.isNativePlatform()&&P&&P.Filesystem&&P.Share){
+    var b64=doc.output('datauristring').split(',')[1];
+    return P.Filesystem.writeFile({path:filename,data:b64,directory:'CACHE'}).then(function(r){
+      return P.Share.share({title:'Purrchet yarn summary',url:r.uri,dialogTitle:'Save or share your PDF'});
+    });
+  }
+  doc.save(filename);return Promise.resolve();
+}
+async function makePdf(){
+  var btn=$('#btnPdf');if(!btn||btn.disabled)return;
+  var label=btn.textContent;btn.disabled=true;btn.textContent='Making your PDF…';
+  try{
+    await loadScriptOnce('vendor/jspdf.umd.min.js');
+    LAST=compute();
+    var J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:'a4'});
+    var PW=210,PH=297,M=14,CW=PW-2*M,y=0;
+    var INK=[75,42,62],MUTED=[140,101,119],PINK=[255,232,240],ROSE=[194,62,113],LINE=[246,213,224],SOFT=[255,244,248];
+    var logo=await loadLogo();
+    var projectName=pdfText(S.name,'My project');
+    var craftName=S.craft==='knit'?'Knitting':'Crochet';
+    var labels={};stList(S.craft).forEach(function(s){labels[s.k]=s.label});
+
+    function txt(rgb){doc.setTextColor(rgb[0],rgb[1],rgb[2])}
+    function fill(rgb){doc.setFillColor(rgb[0],rgb[1],rgb[2])}
+    function stroke(rgb){doc.setDrawColor(rgb[0],rgb[1],rgb[2])}
+    function head(){
+      fill(PINK);doc.rect(0,0,PW,28,'F');
+      if(logo)doc.addImage(logo,'PNG',M,5,18,18);
+      doc.setFont('helvetica','bold');doc.setFontSize(20);txt(INK);doc.text('Purrchet',M+(logo?22:0),15);
+      doc.setFont('helvetica','normal');doc.setFontSize(10);txt(MUTED);doc.text('Yarn summary',M+(logo?22:0),21.5);
+      doc.text(pdfText(new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),''),PW-M,15,{align:'right'});
+    }
+    function newPage(){doc.addPage();head();y=38}
+    function ensure(h){if(y+h>PH-20)newPage()}
+    function section(title){ensure(14);doc.setFont('helvetica','bold');doc.setFontSize(13);txt(ROSE);doc.text(title,M,y);y+=6}
+
+    head();y=40;
+    doc.setFont('helvetica','bold');doc.setFontSize(18);txt(INK);
+    var tl=doc.splitTextToSize(projectName,CW);doc.text(tl,M,y);y+=tl.length*7;
+    doc.setFont('helvetica','normal');doc.setFontSize(10);txt(MUTED);
+    var tension=S.tension>1?'tight':S.tension<1?'loose':'average';
+    doc.text(craftName+'  |  '+S.waste+'% spare yarn included  |  '+tension+' tension',M,y);y+=9;
+
+    /* yarn totals */
+    section('Yarn you need');
+    if(!LAST.groups.length){doc.setFontSize(10);txt(MUTED);doc.text('No parts yet.',M,y);y+=8}
+    LAST.groups.forEach(function(g){
+      ensure(22);
+      var c=PDF_COLS[g.idx%6];
+      fill(SOFT);stroke(LINE);doc.roundedRect(M,y,CW,18,3,3,'FD');
+      fill(c);doc.roundedRect(M,y,3.5,18,1.5,1.5,'F');
+      doc.setFont('helvetica','bold');doc.setFontSize(11);txt(INK);doc.text(pdfText(groupName(g),'Yarn'),M+8,y+7);
+      doc.setFont('helvetica','normal');doc.setFontSize(10);
+      doc.text(fmt(g.total)+' m  ('+fmt(g.total*1.09361)+' yd)   about '+fmt(g.grams)+' g   |   '+g.balls+' skein'+(g.balls===1?'':'s')+' of '+g.ballG+' g',M+8,y+13.5);
+      y+=22;
+    });
+    if(LAST.groups.length>1){doc.setFont('helvetica','bold');doc.setFontSize(10);txt(INK);doc.text('All yarns together: '+fmt(LAST.grand)+' m',M,y);y+=8}
+
+    /* parts table */
+    y+=2;section('Parts');
+    var cols=[{t:'Part',w:40},{t:'Size',w:38},{t:'Stitch',w:44},{t:'Yarn',w:30},{t:'Hook',w:14},{t:'Metres',w:16}];
+    function tableHead(){
+      fill(PINK);doc.rect(M,y,CW,7,'F');doc.setFont('helvetica','bold');doc.setFontSize(8.5);txt(INK);
+      var x=M;cols.forEach(function(c,i){doc.text(c.t,i===5?x+c.w-2:x+2,y+4.8,{align:i===5?'right':'left'});x+=c.w});y+=7;
+    }
+    ensure(24);tableHead();
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);
+    LAST.rows.forEach(function(rw,ri){
+      var r=rw.r;
+      var cells=[
+        pdfText(r.name,'Part')+(r.qty>1?'  x'+(+r.qty):''),
+        pdfText(SHAPES[r.shape].label+', '+dimText(r),''),
+        pdfText(labels[r.stitch]||r.stitch,''),
+        pdfText(WEIGHTS[r.weight].short+' '+(FIB[r.fiber]||FIB.acrylic).label,''),
+        r.hook+' mm',
+        fmt(rw.m)
+      ];
+      var lines=cells.map(function(t,i){return doc.splitTextToSize(t,cols[i].w-4)});
+      var h=Math.max.apply(null,lines.map(function(l){return l.length}))*3.8+3.2;
+      if(y+h>PH-20){newPage();tableHead();doc.setFont('helvetica','normal');doc.setFontSize(8.5)}
+      if(ri%2===1){fill(SOFT);doc.rect(M,y,CW,h,'F')}
+      txt(INK);var x=M;
+      cols.forEach(function(c,i){
+        if(i===5)doc.text(lines[i],x+c.w-2,y+4.2,{align:'right'});else doc.text(lines[i],x+2,y+4.2);
+        x+=c.w;
+      });
+      stroke(LINE);doc.line(M,y+h,M+CW,y+h);y+=h;
+    });
+    y+=8;
+
+    /* drawings */
+    var drawings=[];
+    try{
+      var a=drawPieces(760),b=drawAssembled(760);
+      if(a)drawings.push({title:'Pattern pieces, drawn to scale',svg:a});
+      if(b)drawings.push({title:'Assembled view',svg:b});
+    }catch(e){}
+    for(var i=0;i<drawings.length;i++){
+      var png=await svgToPng(drawings[i].svg);if(!png)continue;
+      var iw=CW,ih=iw*png.h/png.w;
+      if(ih>150){ih=150;iw=ih*png.w/png.h}
+      var avail=PH-20-y-14;
+      if(ih>avail&&avail>=90){ih=avail;iw=ih*png.w/png.h}
+      ensure(ih+14);
+      doc.setFont('helvetica','bold');doc.setFontSize(11);txt(ROSE);doc.text(drawings[i].title,M,y);y+=3;
+      stroke(LINE);doc.roundedRect(M+(CW-iw)/2-1,y-1,iw+2,ih+2,2,2,'S');
+      doc.addImage(png.data,'PNG',M+(CW-iw)/2,y,iw,ih);y+=ih+10;
+    }
+
+    ensure(24);
+    doc.setFont('helvetica','bold');doc.setFontSize(10);txt(INK);doc.text('Before you buy',M,y);y+=5;
+    doc.setFont('helvetica','normal');doc.setFontSize(9);txt(MUTED);
+    doc.text(doc.splitTextToSize('These amounts are estimates, usually within about 10 to 15 percent. Make a gauge swatch and compare, and buy one extra skein from the same dye lot so the colour matches.',CW),M,y);
+
+    var n=doc.getNumberOfPages();
+    for(var p=1;p<=n;p++){
+      doc.setPage(p);stroke(LINE);doc.line(M,PH-14,PW-M,PH-14);
+      doc.setFont('helvetica','normal');doc.setFontSize(8.5);txt(MUTED);
+      doc.text('Made with Purrchet',M,PH-9);doc.text('Page '+p+' of '+n,PW-M,PH-9,{align:'right'});
+    }
+    var fname='Purrchet-'+(projectName.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'summary')+'.pdf';
+    await savePdf(doc,fname);
+    toast('PDF ready');
+  }catch(e){
+    toast('Could not make the PDF. Please try again.');
+  }finally{
+    btn.disabled=false;btn.textContent=label;
+  }
+}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#btnPdf'))makePdf()});
+
+/* ---------------- boot ---------------- */
+function boot(){
+  try{localStorage.setItem('yardwise.t','1');localStorage.removeItem('yardwise.t')}catch(e){lsOK=false}
+  var st=lsOK?loadState():null;
+  var ok=st&&applyState(st)&&S.rows.length;
+  if(!ok){S.craft='crochet';S.def={weight:4,fiber:'acrylic',hook:5.5};loadTemplate('cardigan','m',{example:true})}
+  renderStart();renderChrome();renderRows();wire();wireCute();refresh();
+  if(!$('#btnSave')||!lsOK)$('#btnSave').disabled=!lsOK;
+  route();
+  try{
+    if(window.claude&&window.claude.use){
+      sampleReady=true;
+      window.claude.use('sample').then(function(f){sampleFn=f;$('#aiHint').textContent=f?'Describe it and Claude splits it into shapes, or load a template.':'Describe a common project and it is matched to a template, or load one yourself.'},function(){sampleFn=null});
+    }
+  }catch(e){}
+}
+boot();
+})();
+
+
+/* Buy Me a Coffee: paste your link between the quotes, for example https://www.buymeacoffee.com/yourname */
+(function(){
+  var SUPPORT_URL='';
+  if(/^https:\/\//.test(SUPPORT_URL)){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-coffee]'),function(a){a.href=SUPPORT_URL;a.hidden=false});
+  }
+})();
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+</script>
+</body>
+</html>

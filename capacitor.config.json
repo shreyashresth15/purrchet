@@ -1,0 +1,7 @@
+{
+  "appId": "com.purrchet.app",
+  "appName": "Purrchet",
+  "webDir": "www",
+  "backgroundColor": "#FFFAF6",
+  "android": { "backgroundColor": "#FFFAF6" }
+}
