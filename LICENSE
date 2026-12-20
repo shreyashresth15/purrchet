@@ -1,0 +1,38 @@
+Purrchet
+Copyright (c) 2026 Shreyashresth. All rights reserved.
+
+This source code and the Purrchet app (the "Software") are provided for viewing
+and for use as a finished app only. No licence to copy, modify, redistribute,
+sublicense, sell or create derivative works of the Software is granted, except
+as allowed in this file or by applicable law.
+
+You may:
+  - Use the Purrchet website and app for your own personal crafting projects.
+  - View the source code in this repository and fork it on GitHub, as GitHub's
+    Terms of Service allow, for the sole purpose of reading it.
+
+You may not, without written permission from the copyright holder:
+  - Copy, host, publish or distribute the Software or any part of it, whether
+    changed or unchanged.
+  - Modify the Software or build other works from it.
+  - Sell, rent or otherwise make money from the Software.
+  - Remove or change this notice, or present the Software or any part of it as
+    your own work.
+
+To ask for permission, open an issue on this repository.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM THE USE OF THE SOFTWARE.
+
+Third-party components
+----------------------
+This licence covers only the original Purrchet code, text, icons and drawings.
+Bundled third-party components keep their own licences and are not covered by
+the restrictions above:
+  - jsPDF (MIT licence): see vendor/LICENSE-jspdf.txt
+  - Fredoka, Nunito and Patrick Hand fonts (SIL Open Font License 1.1): see
+    the LICENSE-*.txt files in the fonts/ folder
+  - Capacitor and other build tools (MIT licence), installed through npm
