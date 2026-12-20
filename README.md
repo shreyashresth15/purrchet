@@ -1,54 +1,66 @@
-# Purrchet
+# Purrchet 🧶🐱
 
-A cute yarn calculator for crochet and knitting. Pick your craft, describe or choose a project, choose yarn and hook, split the project into parts, and get metres, grams and skeins.
+A cute, free yarn calculator for crochet and knitting. Pick your craft, choose or describe a project, set your yarn and hook or needle, split the project into parts, and get metres, grams and skeins. You can save the result as a PDF.
 
-It is a plain website (no build step), so it can be hosted free on GitHub Pages. It also installs on Android as an app, and this repo can build a real APK for free on GitHub.
+**Website:** https://shreyashresth15.github.io/purrchet/
+**Android app:** download the APK from the [Releases](../../releases) page.
+**Support the project:** https://ko-fi.com/shreyashresth
 
-## 1. Put the website online (GitHub Pages)
+## What it does
 
-1. Create a new repository on GitHub, for example `purrchet`. Public is required for free Pages on a free account.
-2. Upload everything in this folder to the repository (on the repo page choose **Add file → Upload files**, drag the files and folders in, and commit). Make sure `index.html` is at the top level, not inside another folder. Hidden files such as `.nojekyll` and `.github` must be included, so drag the whole contents rather than selecting files by hand.
-3. Go to **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose **main** and **/ (root)**, then **Save**.
-4. After a minute, your site is at `https://YOUR-USERNAME.github.io/purrchet/`.
-5. Back on the same Pages screen, tick **Enforce HTTPS** so the site only opens over a secure connection.
+- Works for both crochet and knitting, with many stitches for each.
+- Handles projects made of several parts, each with its own stitch, yarn weight, yarn type, hook or needle size and size.
+- Includes templates for common projects such as scarves, beanies, cardigans, blankets, cushions and toys.
+- Suggests what you could make with the yarn you already have.
+- Saves your projects on your own device and makes a PDF summary on request.
+- Works offline once opened. No sign-up, no ads, no tracking.
 
-## 2. Use it as an Android app right away (no APK needed)
+Yarn amounts are estimates, good to roughly 10 to 15 percent. Make a swatch before buying all your yarn.
 
-1. Open your site address in Chrome on the phone.
-2. Tap the three-dot menu, then **Install app** (or **Add to Home screen**).
-3. Purrchet appears on the home screen with its own icon, opens full screen and works offline.
+## Install
 
-## 3. Build a real APK file (free, on GitHub)
+**On Android (APK):**
+1. Download `Purrchet-x.y.z.apk` from the [Releases](../../releases) page.
+2. Open it on your phone and allow installs from that source if Android asks.
+3. You may see an "unknown app" or Play Protect warning, because the app is not on the Play Store.
+4. To update, you may need to uninstall the old version first, which erases saved projects. Use **Download PDF** to keep a copy of anything important.
 
-1. In your repository open the **Actions** tab. If asked, click to enable workflows.
-2. Choose **Build Android APK** on the left, then **Run workflow**.
-3. Wait about 5 to 10 minutes. Open the finished run and download **purrchet-apk** at the bottom. Unzip it to get `app-debug.apk`.
-4. Send the APK to your phone and open it. Android will ask you to allow installs from that source.
+**As a web app:** open the website in Chrome on your phone, tap the three-dot menu, then **Install app** or **Add to Home screen**.
 
-This APK is a debug build, which is fine for using it yourself and sharing with friends. Publishing on Google Play needs a signed release build and a Google Play developer account, which is a separate step.
+## Privacy
 
-## PDF summary
+Purrchet has no accounts, no analytics and no server. Your projects stay in your browser or app on your device, and the PDF is made on the device. See [privacy.html](privacy.html) and [terms.html](terms.html).
 
-The results page has a **Download PDF** button. The PDF (totals, parts table and drawings) is made on the device and never uploaded. In a browser it downloads like any file. In the Android app it opens the phone's share sheet so you can save it to Files, Drive or send it on. The PDF tool is bundled in `vendor/`, so it also works offline.
+## Licence
 
-## 4. Privacy policy, terms and Buy Me a Coffee
+Copyright (c) 2026 Shreyashresth. All rights reserved. You are welcome to use the app and to read the code here, but you may not copy, modify, redistribute or sell it, or present it as your own, without written permission. See [LICENSE](LICENSE).
 
-- `privacy.html` and `terms.html` are included and linked from the footer of the app. After you put the site online they live at `https://YOUR-USERNAME.github.io/REPO/privacy.html` and `.../terms.html`. If you ever publish on Google Play, use the privacy address in the store listing. These pages are plain-language templates, not legal advice, so read them and change anything that is not true for you.
-- The "Contact" line in both pages becomes a link to your repository's Issues page automatically when the site is on GitHub Pages.
-- **Buy Me a Coffee:** create a free page at buymeacoffee.com and check the payout options offered for your country while you set it up. Then open `index.html`, find `var SUPPORT_URL='';` and paste your page link between the quotes, for example `var SUPPORT_URL='https://www.buymeacoffee.com/yourname';`. The "Buy me a coffee" buttons stay hidden until you do. The same works for a Ko-fi or other tip-page link. If you later publish on Google Play, read Google's current rules on donation links inside apps first.
+Third-party libraries and fonts keep their own licences. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Changing things later
+To ask for permission to use the code, open an issue on this repository.
 
-- Edit `index.html` for text, colours and behaviour.
-- When you change any file, change `VERSION` at the top of `sw.js` (for example `purrchet-v3`) so phones pick up the update.
-- To rename the app, change `appName` in `capacitor.config.json` and `name` in `manifest.webmanifest`. To change the app id, edit `appId` in `capacitor.config.json`.
-- The app icon source is `icons/icon.svg`.
+---
 
-## Notes
+## Maintainer notes
 
-- Saved projects are stored in the browser or app on that device only.
-- The "describe it" box matches common project words to templates. (Inside Claude, the same box can ask Claude to split a custom idea into shapes.)
-- Yarn amounts are estimates, good to roughly 10 to 15 percent. Make a swatch before buying all your yarn.
-- Fonts are bundled in `fonts/` (Fredoka, Nunito and Patrick Hand, all under the SIL Open Font License), so the app does not need the internet. Keep the `LICENSE-*.txt` files next to them, because that licence asks for it.
-- `.github/dependabot.yml` makes GitHub check once a month for updates to the Android build tools and open a pull request when there is one. Read and merge those to keep the app patched.
-- There is no `LICENSE` file for your own code yet. If the repository is public and you want others to be allowed to reuse it, add one (the MIT licence is a common friendly choice). Without one, the default is that nobody else may reuse it.
+These are for the owner of this repository.
+
+**Hosting.** The site is plain HTML with no build step. GitHub Pages serves the `main` branch from the root folder (Settings → Pages). The repository must stay public for free Pages. Keep **Enforce HTTPS** ticked.
+
+**Changing the app.**
+- Edit `index.html` for text, colours and behaviour, then commit to `main`. The site updates in a minute or two.
+- When you change any file, change `VERSION` at the top of `sw.js` (currently `purrchet-v5`) so phones pick up the update.
+- The Ko-fi link is set in `index.html` at `var SUPPORT_URL='...'`.
+- To rename the app, change `appName` in `capacitor.config.json` and `name` in `manifest.webmanifest`. The app id (`appId`) cannot change once the app is published on Google Play.
+
+**Building a new APK.**
+1. Go to Actions → **Build Android APK** → **Run workflow**.
+2. When the run is green, download **purrchet-apk** from the bottom of the run and unzip it.
+3. Rename `app-debug.apk` to `Purrchet-x.y.z.apk`.
+4. Go to Releases → **Draft a new release**, create a new tag (for example `v1.0.1`), paste the release notes from the previous release, attach the APK and publish.
+
+The APK is a debug build, and each build uses a new temporary signing key, so a new APK usually cannot install over the old one. Setting up a fixed signing key (stored in GitHub Secrets) would fix that, and is also needed before publishing on Google Play.
+
+**Dependabot.** `.github/dependabot.yml` opens pull requests once a month for updates. Before merging one, check the title for a major version jump (for example Capacitor 6 to 7), merge it, then run **Build Android APK** and confirm it still turns green. If it fails, revert the merge.
+
+**Keep these files together.** `vendor/LICENSE-jspdf.txt`, the `fonts/LICENSE-*.txt` files, `LICENSE` and `THIRD_PARTY_NOTICES.md` must stay in the repository, because the licences of the bundled libraries and fonts ask for that.
